@@ -14,13 +14,20 @@ const SOCIALS = [
 ];
 
 const HARD_SKILLS = [
-  "Brand & Marketing Management",
+  "Marketing Strstegy & Planning",
+  "Brand Management",
+  "Intergrated Marketing Campagins",
+  "B2B Marketing",
+  "Digital Marketing",
+  "Data-Informed-Desicion-Making",
   "Content & Social Media Marketing",
-  "Pay-Per-Click Advertising",
+  "Media Plannin & Buying",
+  "Digital Advertising",
   "Customer Relationship Management",
   "Affiliate & Influencer Marketing",
-  "Competitors & Market Data Analysis",
+  "Marketing Research & Competitiors Analysis",
   "Content Creation & Copywriting",
+  "Graphic Design",
   "Website Creation & Development (Basic)",
   "Project Management",
   "AI in Marketing",
@@ -29,8 +36,8 @@ const HARD_SKILLS = [
   "Event Planning Management",
   "Production Management",
   "Business Development Skills",
-  "Sales Management",
-  "Performance Marketing Reporting",
+  "Marketing with Sales Management",
+  "Performance Marketing & Reporting",
   "Vibe-Coding",
 ];
 
