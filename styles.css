@@ -1504,3 +1504,53 @@ main > #about { padding-top: clamp(1.15rem, 3.5vw, 2.5rem); }
   background: linear-gradient(45deg,transparent 44%,currentColor 46% 54%,transparent 56%),
               linear-gradient(-45deg,transparent 44%,currentColor 46% 54%,transparent 56%);
 }
+
+/* Sonic Dark wallpaper — decorative, click-through, and motion-aware. */
+:root { --sonic-bright: #1e90ff; --sonic-deep: #0066cc; --sonic-black: #000000; }
+body { isolation: isolate; }
+.wallpaper {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden;
+  background: var(--sonic-black); pointer-events: none;
+}
+.wallpaper > svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+.wall-wave { transform-box: view-box; transform-origin: 50% 50%; }
+.wall-wave-top { animation: drift-wall-top 19s ease-in-out infinite alternate; }
+.wall-wave-bottom { animation: drift-wall-bottom 16s ease-in-out infinite alternate; }
+.wall-wave-cross { animation: drift-wall-cross 22s ease-in-out infinite alternate; }
+.wall-glint { filter: drop-shadow(0 0 6px var(--sonic-bright)); animation: glow-wall 8s ease-in-out infinite alternate; }
+.wall-shards { opacity: .76; }
+.wall-dots { opacity: .34; }
+@keyframes drift-wall-top { from { transform: translate(-12px, -18px) scale(1.03); } to { transform: translate(27px, 18px) scale(1.08); } }
+@keyframes drift-wall-bottom { from { transform: translate(-20px, 15px) scale(1.03); } to { transform: translate(26px, -21px) scale(1.08); } }
+@keyframes drift-wall-cross { from { transform: translate(19px, -12px) scale(1.04); } to { transform: translate(-24px, 19px) scale(1.08); } }
+@keyframes glow-wall { from { opacity: .57; } to { opacity: 1; } }
+.wallpaper-paused .wall-wave, .wallpaper-paused .wall-glint { animation-play-state: paused; }
+
+#hero { background: linear-gradient(100deg, rgba(0,0,0,.36), rgba(0,0,0,.17) 62%, transparent); }
+main > section:not(#hero) { background: rgba(4,9,26,.78); }
+main > section.bg-alt:not(#hero) { background: rgba(10,19,38,.88); }
+.gradient-text {
+  background-image: linear-gradient(90deg, var(--sonic-bright) 0%, var(--sonic-deep) 57%, var(--sonic-black) 100%);
+  -webkit-text-stroke: .65px var(--primary-300);
+}
+.gradient-text .cursor { -webkit-text-stroke: 0; }
+.wallpaper-toggle {
+  position: absolute; bottom: .5rem; right: max(1rem, calc((100vw - 70rem) / 2));
+  z-index: 11; display: grid; place-items: center; width: 44px; height: 44px;
+  background: var(--bg-950); border: 1px solid var(--bg-700); border-radius: .55rem;
+  color: var(--fg-300);
+}
+.wallpaper-toggle[hidden] { display: none; }
+.wallpaper-toggle span {
+  width: .68rem; height: .82rem; border-inline: 2px solid currentColor;
+}
+.wallpaper-toggle[aria-pressed="true"] span {
+  width: 0; height: 0; border: .42rem solid transparent;
+  border-left: .65rem solid currentColor; border-right: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall-wave, .wall-glint { animation: none !important; }
+}
+@media (forced-colors: active) {
+  .gradient-text { background: none; color: CanvasText; -webkit-text-stroke: 0; }
+}

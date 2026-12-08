@@ -395,6 +395,20 @@ function initScrollSpy() {
 }
 
 
+function initWallpaper() {
+  const toggle = document.querySelector(".wallpaper-toggle");
+  if (!toggle) return;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const updateVisibility = () => { toggle.hidden = reducedMotion.matches; };
+  updateVisibility();
+  reducedMotion.addEventListener("change", updateVisibility);
+  toggle.addEventListener("click", () => {
+    const paused = document.body.classList.toggle("wallpaper-paused");
+    toggle.setAttribute("aria-pressed", String(paused));
+    toggle.title = paused ? "Resume background animation" : "Pause background animation";
+  });
+}
+
 /* ============================================================
    BOOT
    ============================================================ */
@@ -410,4 +424,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initHeader();
   initScrollSpy();
+  initWallpaper();
 });

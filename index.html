@@ -12,6 +12,96 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="wallpaper" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="wall-wave-fill" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox">
+          <stop offset="0" stop-color="#1e90ff" stop-opacity="0"/>
+          <stop offset=".55" stop-color="#0066cc" stop-opacity=".36"/>
+          <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="wall-wave-line">
+          <stop stop-color="#0066cc" stop-opacity=".22"/>
+          <stop offset=".48" stop-color="#1e90ff"/>
+          <stop offset=".7" stop-color="#38bdf8"/>
+          <stop offset="1" stop-color="#0066cc" stop-opacity=".13"/>
+        </linearGradient>
+        <linearGradient id="wall-shard-fill" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+          <stop stop-color="#000000" stop-opacity="0"/>
+          <stop offset="1" stop-color="#0066cc" stop-opacity=".34"/>
+        </linearGradient>
+        <pattern id="wall-dot-matrix" width="16" height="13" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.35" fill="#1e90ff"/>
+        </pattern>
+        <linearGradient id="wall-dot-fade" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+          <stop offset=".08" stop-color="#000"/>
+          <stop offset="1" stop-color="#fff"/>
+        </linearGradient>
+        <mask id="wall-dot-mask">
+          <rect x="940" y="660" width="500" height="240" fill="url(#wall-dot-fade)"/>
+        </mask>
+      </defs>
+      <rect width="1440" height="900" fill="#000000"/>
+      <g class="wall-shards" fill="url(#wall-shard-fill)" stroke="url(#wall-wave-line)" stroke-width="1">
+        <path d="M1420 -75h164l-198 243h-163z"/>
+        <path d="M1461 31h105l-130 185h-120z"/>
+        <path d="M-49 559h204L31 743H-152z"/>
+        <path d="M-19 659h118L23 778H-94z"/>
+      </g>
+      <rect class="wall-dots" x="940" y="660" width="500" height="240" fill="url(#wall-dot-matrix)" mask="url(#wall-dot-mask)"/>
+      <g class="wall-wave wall-wave-top">
+        <path d="M-190 291C155 255 181 83 566 17C754 -16 853 -20 1030 -96L-190 -120Z" fill="url(#wall-wave-fill)"/>
+        <g fill="none" stroke="url(#wall-wave-line)" stroke-width=".85" opacity=".50">
+          <path d="M-190 291C155 255 181 83 566 17C754 -16 853 -20 1030 -96"/>
+          <path d="M-190 285C155 248 181 81 566 13C754 -20 853 -24 1030 -101"/>
+          <path d="M-190 279C155 241 181 79 566 9C754 -24 853 -28 1030 -106"/>
+          <path d="M-190 273C155 234 181 77 566 5C754 -28 853 -32 1030 -111"/>
+          <path d="M-190 267C155 227 181 75 566 1C754 -32 853 -36 1030 -116"/>
+          <path d="M-190 261C155 220 181 73 566 -3C754 -36 853 -40 1030 -121"/>
+          <path d="M-190 255C155 213 181 71 566 -7C754 -40 853 -44 1030 -126"/>
+          <path d="M-190 249C155 206 181 69 566 -11C754 -44 853 -48 1030 -131"/>
+          <path d="M-190 243C155 199 181 67 566 -15C754 -48 853 -52 1030 -136"/>
+          <path d="M-190 237C155 192 181 65 566 -19C754 -52 853 -56 1030 -141"/>
+          <path d="M-190 231C155 185 181 63 566 -23C754 -56 853 -60 1030 -146"/>
+          <path d="M-190 225C155 178 181 61 566 -27C754 -60 853 -64 1030 -151"/>
+        </g>
+        <path class="wall-glint" d="M-190 291C155 255 181 83 566 17C754 -16 853 -20 1030 -96" fill="none" stroke="url(#wall-wave-line)" stroke-width="2"/>
+      </g>
+      <g class="wall-wave wall-wave-bottom">
+        <path d="M-140 822C140 829 239 772 416 807C662 855 774 787 1004 694C1169 628 1297 654 1560 542L1560 972L-140 972Z" fill="url(#wall-wave-fill)"/>
+        <g fill="none" stroke="url(#wall-wave-line)" stroke-width=".9" opacity=".55">
+          <path d="M-120 820C160 829 239 772 416 807C662 855 774 787 1004 694C1170 628 1297 654 1560 542"/>
+          <path d="M-120 826C160 834 239 777 416 811C662 859 774 791 1004 700C1170 634 1297 659 1560 550"/>
+          <path d="M-120 832C160 839 239 782 416 815C662 863 774 795 1004 706C1170 640 1297 664 1560 558"/>
+          <path d="M-120 838C160 844 239 787 416 819C662 867 774 799 1004 712C1170 646 1297 669 1560 566"/>
+          <path d="M-120 844C160 849 239 792 416 823C662 871 774 803 1004 718C1170 652 1297 674 1560 574"/>
+          <path d="M-120 850C160 854 239 797 416 827C662 875 774 807 1004 724C1170 658 1297 679 1560 582"/>
+          <path d="M-120 856C160 859 239 802 416 831C662 879 774 811 1004 730C1170 664 1297 684 1560 590"/>
+          <path d="M-120 862C160 864 239 807 416 835C662 883 774 815 1004 736C1170 670 1297 689 1560 598"/>
+          <path d="M-120 868C160 869 239 812 416 839C662 887 774 819 1004 742C1170 676 1297 694 1560 606"/>
+          <path d="M-120 874C160 874 239 817 416 843C662 891 774 823 1004 748C1170 682 1297 699 1560 614"/>
+          <path d="M-120 880C160 879 239 822 416 847C662 895 774 827 1004 754C1170 688 1297 704 1560 622"/>
+          <path d="M-120 886C160 884 239 827 416 851C662 899 774 831 1004 760C1170 694 1297 709 1560 630"/>
+        </g>
+        <path class="wall-glint" d="M-120 820C160 829 239 772 416 807C662 855 774 787 1004 694C1170 628 1297 654 1560 542" fill="none" stroke="url(#wall-wave-line)" stroke-width="2.5"/>
+      </g>
+      <g class="wall-wave wall-wave-cross">
+        <path d="M-150 725C149 686 394 918 656 852C928 786 1089 661 1560 777L1560 975L-150 975Z" fill="url(#wall-wave-fill)" opacity=".54"/>
+        <g fill="none" stroke="url(#wall-wave-line)" stroke-width=".75" opacity=".43">
+          <path d="M-150 725C149 686 394 918 656 852C928 786 1089 661 1560 777"/>
+          <path d="M-150 731C149 692 394 922 656 856C928 791 1089 667 1560 781"/>
+          <path d="M-150 737C149 698 394 926 656 860C928 796 1089 673 1560 785"/>
+          <path d="M-150 743C149 704 394 930 656 864C928 801 1089 679 1560 789"/>
+          <path d="M-150 749C149 710 394 934 656 868C928 806 1089 685 1560 793"/>
+          <path d="M-150 755C149 716 394 938 656 872C928 811 1089 691 1560 797"/>
+          <path d="M-150 761C149 722 394 942 656 876C928 816 1089 697 1560 801"/>
+          <path d="M-150 767C149 728 394 946 656 880C928 821 1089 703 1560 805"/>
+          <path d="M-150 773C149 734 394 950 656 884C928 826 1089 709 1560 809"/>
+        </g>
+        <path class="wall-glint" d="M-150 725C149 686 394 918 656 852C928 786 1089 661 1560 777" fill="none" stroke="url(#wall-wave-line)" stroke-width="2.4"/>
+      </g>
+    </svg>
+  </div>
 
   <!-- HEADER -->
   <header id="site-header">
@@ -39,14 +129,6 @@
 
     <!-- HERO -->
     <section id="hero">
-      <div class="hero-bg">
-        <img src="https://readdy.ai/api/search-image?query=Abstract%20dark%20navy%20blue%20background%20with%20soft%20geometric%20light%20rays%20and%20bokeh%20particles%2C%20deep%20midnight%20tones%2C%20subtle%20teal%20glow%2C%20luxury%20professional%20atmosphere%2C%20cinematic%20dark%20mood%20with%20elegant%20light%20streaks%20and%20minimal%20texture%2C%20dark%20gradient%20from%20top%20to%20bottom%2C%20sophisticated%20business%20background&width=1600&height=900&seq=hero-portfolio-bg-001&orientation=landscape" alt="" />
-        <div class="hero-overlay"></div>
-        <div class="hero-overlay-b"></div>
-      </div>
-      <div class="hero-glow-a"></div>
-      <div class="hero-glow-b"></div>
-
       <div class="container hero-content">
         <div class="hero-grid">
           <div class="hero-text animate-fade-in-up">
@@ -100,6 +182,7 @@
         <span>Scroll</span>
         <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
       </a>
+      <button class="wallpaper-toggle" type="button" aria-label="Pause background animation" aria-pressed="false" title="Pause background animation" hidden><span aria-hidden="true"></span></button>
     </section>
 
     <!-- ABOUT -->
