@@ -323,31 +323,42 @@ function initHeader() {
   const toggle = document.getElementById("nav-toggle");
   const toggleIcon = toggle ? toggle.querySelector("i") : null;
 
-  // Mobile nav toggle
-  if (toggle && header) {
-    toggle.addEventListener("click", () => {
-      const open = header.classList.toggle("nav-open");
-      if (toggleIcon) {
-        toggleIcon.className = open ? "ri-close-line" : "ri-menu-line";
-      }
-    });
-
-    // Close nav when a link is clicked
-    header.querySelectorAll(".main-nav a").forEach(link => {
-      link.addEventListener("click", () => {
-        header.classList.remove("nav-open");
-        if (toggleIcon) toggleIcon.className = "ri-menu-line";
-      });
-    });
+  if (!header || !toggle) return;
+  const nav = document.getElementById("main-nav");
+  const desktop = window.matchMedia("(min-width: 960px)");
+  const isOpen = () => header.classList.contains("nav-open");
+  function setOpen(open) {
+    header.classList.toggle("nav-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    if (toggleIcon) toggleIcon.className = open ? "ri-close-line" : "ri-menu-line";
   }
-
-  // Close nav on outside click
-  document.addEventListener("click", e => {
-    if (header && header.classList.contains("nav-open") && !header.contains(e.target)) {
-      header.classList.remove("nav-open");
-      if (toggleIcon) toggleIcon.className = "ri-menu-line";
+  toggle.addEventListener("click", () => {
+    const open = !isOpen();
+    setOpen(open);
+    if (open) nav?.querySelector("a")?.focus();
+  });
+  nav?.addEventListener("click", event => {
+    const link = event.target.closest("a[href^='#']");
+    if (!link || !isOpen()) return;
+    setOpen(false);
+    const target = document.getElementById(link.hash.slice(1));
+    if (target) {
+      target.setAttribute("tabindex", "-1");
+      target.focus({preventScroll: true});
     }
   });
+  document.addEventListener("click", event => {
+    if (isOpen() && (!header.contains(event.target) || event.target.closest('.header-inner > .btn'))) {
+      setOpen(false);
+    }
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && isOpen()) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  desktop.addEventListener("change", () => setOpen(false));
 }
 
 
@@ -398,71 +409,35 @@ function initContactForm() {
 
 
 /* ============================================================
-   SCROLL-REVEAL  (simple IntersectionObserver)
-   ============================================================ */
-function initScrollReveal() {
-  const style = document.createElement("style");
-  style.textContent = `
-    .reveal { opacity: 0; transform: translateY(1.5rem); transition: opacity .6s ease, transform .6s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-  `;
-  document.head.appendChild(style);
-
-  const targets = document.querySelectorAll(
-    ".stat-card, .timeline-card, .project-card, .cert-card, .edu-card, " +
-    ".hard-skill-item, .soft-skill-item, .contact-item"
-  );
-
-  targets.forEach((el, i) => {
-    el.classList.add("reveal");
-    el.style.transitionDelay = (i % 4) * 0.08 + "s";
-  });
-
-  const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-
-  targets.forEach(el => observer.observe(el));
-}
-
-
-/* ============================================================
    ACTIVE NAV HIGHLIGHT  (scroll spy)
    ============================================================ */
 function initScrollSpy() {
-  const sections = document.querySelectorAll("section[id]");
-  const navLinks = document.querySelectorAll(".main-nav a");
-
-  const style = document.createElement("style");
-  style.textContent = `.main-nav a.active { color: var(--primary-400); }`;
-  document.head.appendChild(style);
-
-  const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navLinks.forEach(link => {
-            link.classList.toggle(
-              "active",
-              link.getAttribute("href") === "#" + entry.target.id
-            );
-          });
-        }
-      });
-    },
-    { rootMargin: "-40% 0px -55% 0px" }
-  );
-
-   
-  sections.forEach(s => observer.observe(s));
+  const header = document.getElementById("site-header");
+  const links = [...document.querySelectorAll(".main-nav a, .header-inner > .btn[href='#contact']")];
+  const targets = links.map(link => [link, document.getElementById(link.hash.slice(1))]);
+  let scheduled = false;
+  function update() {
+    scheduled = false;
+    const threshold = (header?.offsetHeight ?? 64) + 32;
+    let current = null;
+    for (const [link, target] of targets) {
+      if (target && target.getBoundingClientRect().top <= threshold) current = link;
+    }
+    for (const link of links) {
+      link.classList.toggle("active", link === current);
+      if (link === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  function schedule() {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(update);
+    }
+  }
+  addEventListener("scroll", schedule, {passive: true});
+  addEventListener("resize", schedule);
+  update();
 }
 
 
@@ -481,6 +456,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initHeader();
   initContactForm();
-  initScrollReveal();
   initScrollSpy();
 });

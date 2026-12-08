@@ -20,16 +20,16 @@
         <span class="logo-name">DA <span class="logo-accent">BHONE</span></span>
         <span class="logo-badge">Portfolio</span>
       </a>
-      <nav class="main-nav" id="main-nav">
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
         <a href="#certificates">Certificates</a>
         <a href="#education">Education</a>
       </nav>
       <a href="#contact" class="btn btn-primary btn-sm">Contact</a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-controls="main-nav" aria-expanded="false">
         <i class="ri-menu-line"></i>
       </button>
     </div>
@@ -56,7 +56,7 @@
             </div> -->
             <h1 class="hero-name">Pyae Phone Myat</h1>
             <div class="hero-title-wrap">
-              <span class="gradient-text hero-role">A Professional Full Stack Marketer<span class="cursor">|</span></span>
+              <span class="gradient-text hero-role">A Professional Full Stack Marketer<span class="cursor" aria-hidden="true">|</span></span>
             </div>
             <p class="hero-desc">
               I combine creativity with data to build marketing systems that actually sell. From awareness to retention, I manage the entire customer journey.
@@ -96,10 +96,10 @@
         </div>
       </div>
 
-      <div class="scroll-indicator">
+      <a class="scroll-indicator" href="#about">
         <span>Scroll</span>
-        <i class="ri-arrow-down-s-line"></i>
-      </div>
+        <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+      </a>
     </section>
 
     <!-- ABOUT -->
@@ -149,7 +149,6 @@
               <p>From awareness to retention, I manage the entire customer journey and focus on measurable growth.</p>
               <p>I combine creativity with data-driven decision-making to build marketing systems that sell.</p>
             </div>
-            </div>
           </div>
         </div>
       </div>
@@ -175,17 +174,6 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience">
-      <div class="container">
-        <div class="section-head">
-          <div class="badge badge-primary"><i class="ri-briefcase-line"></i> Career</div>
-          <h2 class="section-title">Job <span class="gradient-text">Experience</span></h2>
-        </div>
-        <div class="timeline" id="experience-list"></div>
-      </div>
-    </section>
-
     <!-- PROJECTS -->
     <section id="projects">
       <div class="container">
@@ -199,6 +187,17 @@
           <p class="section-cta-note">Want to see more of my work or collaborate on a project?</p>
           <a href="#contact" class="btn btn-primary"><i class="ri-chat-3-line"></i> Let's Work Together</a>
         </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div class="badge badge-primary"><i class="ri-briefcase-line"></i> Career</div>
+          <h2 class="section-title">Job <span class="gradient-text">Experience</span></h2>
+        </div>
+        <div class="timeline" id="experience-list"></div>
       </div>
     </section>
 
@@ -275,10 +274,6 @@
                 <p class="contact-value">Yangon, Myanmar</p>
               </div>
             </div>
-            <div class="contact-item">
-              <div class="contact-icon"><i class="ri-global-line"></i></div>
-              <div>
-            </div>
             <div class="yangon-img">
               <img src="https://readdy.ai/api/search-image?query=Yangon%20Myanmar%20cityscape%20at%20night%20with%20illuminated%20buildings%20and%20city%20lights%2C%20dark%20moody%20atmosphere%2C%20teal%20and%20gold%20tones%2C%20dramatic%20skyline%2C%20professional%20city%20photography%2C%20deep%20dark%20blue%20sky%20with%20warm%20light%20reflections%2C%20modern%20urban%20scene%2C%20wide%20angle%20shot&width=800&height=400&seq=contact-yangon-myanmar-001&orientation=landscape" alt="Yangon" />
             </div>
@@ -289,11 +284,11 @@
             <form id="contact-form" novalidate>
               <div class="form-group">
                 <label for="name">Name <span class="req">*</span></label>
-                <input type="text" id="name" name="name" placeholder="Your full name" required />
+                <input type="text" id="name" name="name" autocomplete="name" placeholder="Your full name" required />
               </div>
               <div class="form-group">
                 <label for="email">Email <span class="req">*</span></label>
-                <input type="email" id="email" name="email" placeholder="your@email.com" required />
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="your@email.com" required />
               </div>
               <div class="form-group">
                 <label for="message">Message <span class="req">*</span></label>
