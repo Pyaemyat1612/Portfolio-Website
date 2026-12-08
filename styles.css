@@ -1409,7 +1409,7 @@ html { scroll-padding-top: calc(var(--header-height) + 1rem); }
 @media (min-width: 700px) { .hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
 @media (max-width: 699px) {
   .hero-portrait-wrap { justify-content: flex-start; }
-  .hero-portrait-wrap .portrait-frame { width: min(100%, 21rem); aspect-ratio: 4/3; }
+  .hero-portrait-wrap .portrait-frame { width: min(100%, 21rem); aspect-ratio: 1; }
   .hero-name { max-width: none; }
   .hero-portrait-wrap > .portrait-glow { inset: .5rem 20% .5rem 0; }
 }
