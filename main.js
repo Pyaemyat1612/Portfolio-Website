@@ -363,52 +363,6 @@ function initHeader() {
 
 
 /* ============================================================
-   CONTACT FORM
-   ============================================================ */
-function initContactForm() {
-  const form   = document.getElementById("contact-form");
-  const status = document.getElementById("form-status");
-  if (!form || !status) return;
-
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-
-    const name    = form.name.value.trim();
-    const email   = form.email.value.trim();
-    const message = form.message.value.trim();
-
-    // Basic validation
-    if (!name || !email || !message) {
-      setStatus("Please fill in all required fields.", "error");
-      return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setStatus("Please enter a valid email address.", "error");
-      return;
-    }
-
-    // Simulate send (replace with real fetch/EmailJS/Formspree as needed)
-    const btn = form.querySelector("button[type=submit]");
-    btn.disabled = true;
-    btn.innerHTML = '<i class="ri-loader-4-line"></i> Sending…';
-
-    setTimeout(() => {
-      setStatus("✓ Message sent! I'll get back to you shortly.", "success");
-      form.reset();
-      btn.disabled = false;
-      btn.innerHTML = '<i class="ri-send-plane-2-line"></i> Send Message';
-    }, 1200);
-  });
-
-  function setStatus(msg, type) {
-    status.textContent = msg;
-    status.className   = "form-status " + type;
-  }
-}
-
-
-/* ============================================================
    ACTIVE NAV HIGHLIGHT  (scroll spy)
    ============================================================ */
 function initScrollSpy() {
@@ -455,6 +409,5 @@ document.addEventListener("DOMContentLoaded", () => {
   setFooterYear();
 
   initHeader();
-  initContactForm();
   initScrollSpy();
 });
