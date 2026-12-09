@@ -135,6 +135,12 @@ const CERTIFICATES = [
   {
     icon: "ri-medal-line",
     title: "Professional Diploma in Marketing and Brand Management (Distinction)",
+    award: {
+      studentId: "2025D0907",
+      certificateNo: "002570/2026/2025D0907",
+      date: "2026-07-27",
+      displayDate: "July 27, 2026",
+    },
     issuer: "Strategy First International College",
     year: "2026",
     desc: "Advanced diploma specializing in brand strategy, consumer behavior, market positioning, and integrated marketing communications.",
@@ -260,10 +266,11 @@ function renderCertificates() {
   const grid = document.getElementById("certs-grid");
   if (!grid) return;
   grid.innerHTML = CERTIFICATES.map(c => `
-    <div class="cert-card">
+    <article class="cert-card${c.award ? " cert-card--diploma" : ""}"${c.award ? ' id="marketing-brand-management-diploma"' : ""}>
       <div class="cert-card-top">
         <div class="cert-icon"><i class="${c.icon}"></i></div>
         <div>
+          ${c.award ? '<p class="cert-diploma-badge">Professional Diploma · Distinction</p>' : ""}
           <p class="cert-title">${c.title}</p>
           <p class="cert-issuer">
             <span>${c.issuer}</span>
@@ -273,11 +280,16 @@ function renderCertificates() {
         </div>
       </div>
       <p class="cert-desc">${c.desc}</p>
+      ${c.award ? `<dl class="cert-diploma-meta">
+        <div><dt>Student ID</dt><dd>${c.award.studentId}</dd></div>
+        <div><dt>Certificate No.</dt><dd>${c.award.certificateNo}</dd></div>
+        <div><dt>Award Date</dt><dd><time datetime="${c.award.date}">${c.award.displayDate}</time></dd></div>
+      </dl>` : ""}
       ${c.cid ? `<div class="cert-footer">
         <i class="ri-key-2-line"></i>
         <span class="cert-id">Credential ID: ${c.cid}</span>
       </div>` : ""}
-    </div>`).join("");
+    </article>`).join("");
 }
 
 function renderEducation() {
