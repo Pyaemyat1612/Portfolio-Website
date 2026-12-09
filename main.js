@@ -39,6 +39,7 @@ const HARD_SKILLS = [
   "Marketing with Sales Management",
   "Performance Marketing & Reporting",
   "Vibe-Coding",
+  "Microsoft Office (Intermediate)",
 ];
 
 const SOFT_SKILLS = [
