@@ -8,6 +8,19 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .featured-credential {
+      margin-bottom: 1.5rem;
+      scroll-margin-top: 1rem;
+      border-color: rgba(30, 144, 255, .42);
+      border-inline-start: 3px solid #1e90ff;
+      background: linear-gradient(115deg, rgba(30, 144, 255, .13), transparent 75%), var(--bg-card, #101827);
+    }
+    .featured-credential .cert-card-top > div:last-child { min-width: 0; }
+    .featured-credential .cert-icon { flex-shrink: 0; }
+    .featured-credential .cert-title { font-size: clamp(1.125rem, 3vw, 1.55rem); overflow-wrap: anywhere; }
+    .featured-credential-label { margin-bottom: .35rem; color: #9ccaff; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  </style>
 </head>
 <body>
   <main id="main-content">
@@ -21,6 +34,20 @@
           <h1 class="section-title" id="certificates-title">Certificates <span class="gradient-text">&amp; Diplomas</span></h1>
           <p class="section-desc">Professional certifications and academic credentials.</p>
         </div>
+        <article class="cert-card featured-credential" id="marketing-management" aria-labelledby="marketing-management-title">
+          <div class="cert-card-top">
+            <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
+            <div>
+              <p class="featured-credential-label">Module Certificate</p>
+              <h2 class="cert-title" id="marketing-management-title">Certificate in Marketing Management</h2>
+              <p class="cert-issuer">Strategy First International College</p>
+            </div>
+          </div>
+          <div class="cert-footer">
+            <i class="ri-calendar-line" aria-hidden="true"></i>
+            <span>Issued <time datetime="2025-11-07">7 November 2025</time></span>
+          </div>
+        </article>
         <div class="certs-grid" id="certs-grid"></div>
         <noscript><p>Enable JavaScript to view the credential list. You can also contact me to request credential details.</p></noscript>
         <div class="section-cta">
