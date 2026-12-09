@@ -149,20 +149,15 @@ const CERTIFICATES = [
   },
   {
     icon: "ri-award-line",
-    title: "Diploma in Digital Marketing",
-    cardId: "digital-marketing-diploma",
+    title: "Diploma in Digital Marketing Strategy & Advertising",
+    issuer: "National Management Academy",
     year: "2026",
+    cardId: "digital-marketing-diploma",
     award: {
       certificateNo: "NH-DDM-O-00039",
       date: "2026-07-16",
       displayDate: "July 16, 2026",
     },
-  },
-  {
-    icon: "ri-award-line",
-    title: "Diploma in Digital Marketing Strategy & Advertising",
-    issuer: "National Management Academy",
-    year: "2024",
     desc: "Intensive digital marketing program covering SEO, SEM, social media advertising, analytics, and data-driven campaign optimization.",
   },
   {
