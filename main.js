@@ -21,7 +21,7 @@ const HARD_SKILLS = [
   "Digital Marketing",
   "Data-Informed-Desicion-Making",
   "Content & Social Media Marketing",
-  "Media Plannin & Buying",
+  "Media Planning & Buying",
   "Digital Advertising",
   "Customer Relationship Management",
   "Affiliate & Influencer Marketing",
@@ -127,7 +127,7 @@ const PROJECTS = [
     title: "Premiun Company Website Creation & Development of Flyover Design & Construction",
     tag: "Company Website",
     desc: "Created a Professional and high-performance company website tailored to enevate brand visibility, communicate business values, and provide an engaging digital experience for clients, partners, and stakeholders",
-    tags: ["Vibe-Coding", "Brand Presence", "Web design & Development"],
+    tags: ["Vibe-Coding", "Brand Presence", "Web Design and Development"],
     img: "https://readdy.ai/api/search-image?query=Festive%20holiday%20marketing%20campaign%20concept%2C%20warm%20golden%20ambient%20lighting%20with%20subtle%20sparkle%20effects%2C%20elegant%20seasonal%20design%20aesthetic%2C%20cozy%20rich%20tones%20of%20amber%20and%20deep%20green%2C%20celebration%20atmosphere%20with%20sophisticated%20modern%20composition%2C%20premium%20gift-giving%20lifestyle%20visual&width=640&height=420&seq=project-holiday-05&orientation=landscape",
   },
 ];
