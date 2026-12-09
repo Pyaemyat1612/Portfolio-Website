@@ -140,18 +140,11 @@ const CERTIFICATES = [
     desc: "Comprehensive business administration qualification covering management principles, marketing, human resources, and operations from a UK-accredited awarding body.",
     cid: "ABE-UKP-2023-L4",
   },
-   {
-    icon: "ri-medal-line",
-    title: "Prof.Diploma in Digital Business",
-    issuer: "Strategy First University",
-    year: "2026",
-    desc: "Integrated digital solutions focused on building professional online presence, strengthening brand visibility, improving customer engagement, and supporting sustainable business growth.",
-  },
   {
     icon: "ri-medal-line",
-    title: "Prof.Diploma in Marketing & Brand Management",
-    issuer: "Strategy First University",
-    year: "2025",
+    title: "Professional Diploma in Marketing and Brand Management (Distinction)",
+    issuer: "Strategy First International College",
+    year: "2026",
     desc: "Advanced diploma specializing in brand strategy, consumer behavior, market positioning, and integrated marketing communications.",
   },
   {
@@ -186,7 +179,8 @@ const CERTIFICATES = [
 
 const EDUCATION = [
   { icon: "ri-building-line", title: "ABE Level 4 in Business Administration",           school: "UK Pathway"                  },
-  { icon: "ri-medal-line",    title: "Prof.Diploma in Marketing & Brand Management",          school: "Strategy First University"   },
+  { icon: "ri-medal-line",    title: "Professional Diploma in Digital Business", school: "Strategy First International College · Batch 4", status: "In progress" },
+  { icon: "ri-medal-line",    title: "Professional Diploma in Marketing and Brand Management (Distinction)", school: "Strategy First International College · 2026" },
   { icon: "ri-award-line",    title: "Diploma in Digital Marketing Strategy & Advertising", school: "National Management Academy" },
 ];
 
@@ -287,10 +281,10 @@ function renderCertificates() {
         </div>
       </div>
       <p class="cert-desc">${c.desc}</p>
-      <div class="cert-footer">
+      ${c.cid ? `<div class="cert-footer">
         <i class="ri-key-2-line"></i>
         <span class="cert-id">Credential ID: ${c.cid}</span>
-      </div>
+      </div>` : ""}
     </div>`).join("");
 }
 
@@ -300,7 +294,7 @@ function renderEducation() {
   grid.innerHTML = EDUCATION.map(e => `
     <div class="edu-card">
       <div class="edu-icon"><i class="${e.icon}"></i></div>
-      <p class="edu-label">Qualification</p>
+      <p class="edu-label">${e.status || "Qualification"}</p>
       <h3 class="edu-title">${e.title}</h3>
       <p class="edu-school">
         <i class="ri-building-2-line"></i>
