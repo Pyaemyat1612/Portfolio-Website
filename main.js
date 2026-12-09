@@ -39,6 +39,7 @@ const HARD_SKILLS = [
   "Marketing with Sales Management",
   "Performance Marketing & Reporting",
   "Vibe-Coding",
+  { label: "End-to-End ERP System with Odoo", detail: "(Strategy, Design, Development, Implementation &amp; Management)" },
   "Microsoft Office (Intermediate)",
 ];
 
@@ -213,7 +214,7 @@ function renderHardSkills() {
   grid.innerHTML = HARD_SKILLS.map(s => `
     <div class="hard-skill-item">
       <span class="skill-dot"></span>
-      <span>${s}</span>
+      <span>${typeof s === "string" ? s : `${s.label}<br /><small>${s.detail}</small>`}</span>
     </div>`).join("");
 }
 
