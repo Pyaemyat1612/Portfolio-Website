@@ -1564,7 +1564,18 @@ main > section.bg-alt:not(#hero) { background: rgba(10,19,38,.88); }
 }
 
 /* Diploma details use the same card size and treatment as other credentials. */
-.cert-card--diploma { min-width: 0; scroll-margin-top: 6rem; }
+.cert-card--diploma {
+  min-width: 0;
+  scroll-margin-top: 6rem;
+  background: linear-gradient(125deg, #213653 0%, #15243b 100%);
+  border-color: #3c587b;
+  color: #fff;
+}
+.cert-card.cert-card--diploma:is(:hover, :focus-within, :active) { border-color: #6389b6; }
+.cert-card.cert-card--diploma :is(.cert-title, .cert-issuer, .cert-desc, .cert-diploma-meta dt, .cert-diploma-meta dd) {
+  color: #fff;
+}
+.cert-card.cert-card--diploma .cert-title { transition: none; }
 .cert-card--diploma .cert-icon { flex-shrink: 0; }
 .cert-card--diploma .cert-card-top > div:last-child { min-width: 0; }
 .cert-card--diploma .cert-title { overflow-wrap: anywhere; }
@@ -1577,6 +1588,5 @@ main > section.bg-alt:not(#hero) { background: rgba(10,19,38,.88); }
 }
 .cert-diploma-meta > div { display: flex; flex-wrap: wrap; gap: .15rem .45rem; margin-bottom: .3rem; }
 .cert-diploma-meta > div:last-child { margin-bottom: 0; }
-.cert-diploma-meta dt { color: var(--fg-400, #a1a1aa); }
 .cert-diploma-meta dt::after { content: ":"; }
 .cert-diploma-meta dd { min-width: 0; margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
