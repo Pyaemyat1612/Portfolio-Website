@@ -135,6 +135,8 @@ const CERTIFICATES = [
   {
     icon: "ri-medal-line",
     title: "Professional Diploma in Marketing and Brand Management (Distinction)",
+    cardId: "marketing-brand-management-diploma",
+    distinction: true,
     award: {
       studentId: "2025D0907",
       certificateNo: "002570/2026/2025D0907",
@@ -144,6 +146,17 @@ const CERTIFICATES = [
     issuer: "Strategy First International College",
     year: "2026",
     desc: "Advanced diploma specializing in brand strategy, consumer behavior, market positioning, and integrated marketing communications.",
+  },
+  {
+    icon: "ri-award-line",
+    title: "Diploma in Digital Marketing",
+    cardId: "digital-marketing-diploma",
+    year: "2026",
+    award: {
+      certificateNo: "NH-DDM-O-00039",
+      date: "2026-07-16",
+      displayDate: "July 16, 2026",
+    },
   },
   {
     icon: "ri-award-line",
@@ -266,22 +279,21 @@ function renderCertificates() {
   const grid = document.getElementById("certs-grid");
   if (!grid) return;
   grid.innerHTML = CERTIFICATES.map(c => `
-    <article class="cert-card${c.award ? " cert-card--diploma" : ""}"${c.award ? ' id="marketing-brand-management-diploma"' : ""}>
+    <article class="cert-card${c.award ? " cert-card--diploma" : ""}"${c.cardId ? ` id="${c.cardId}"` : ""}>
       <div class="cert-card-top">
         <div class="cert-icon"><i class="${c.icon}"></i></div>
         <div>
-          ${c.award ? '<p class="cert-diploma-badge">Professional Diploma · Distinction</p>' : ""}
+          ${c.distinction ? '<p class="cert-diploma-badge">Professional Diploma · Distinction</p>' : ""}
           <p class="cert-title">${c.title}</p>
           <p class="cert-issuer">
-            <span>${c.issuer}</span>
-            <span class="cert-dot">·</span>
+            ${c.issuer ? `<span>${c.issuer}</span><span class="cert-dot">·</span>` : ""}
             <span>${c.year}</span>
           </p>
         </div>
       </div>
-      <p class="cert-desc">${c.desc}</p>
+      ${c.desc ? `<p class="cert-desc">${c.desc}</p>` : ""}
       ${c.award ? `<dl class="cert-diploma-meta">
-        <div><dt>Student ID</dt><dd>${c.award.studentId}</dd></div>
+        ${c.award.studentId ? `<div><dt>Student ID</dt><dd>${c.award.studentId}</dd></div>` : ""}
         <div><dt>Certificate No.</dt><dd>${c.award.certificateNo}</dd></div>
         <div><dt>Award Date</dt><dd><time datetime="${c.award.date}">${c.award.displayDate}</time></dd></div>
       </dl>` : ""}
