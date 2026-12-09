@@ -54,9 +54,9 @@ const SOFT_SKILLS = [
 
 const EXPERIENCE = [
   {
-    role: "Marketing Manager",
+    role: "Brand and Marketing Manager",
     company: "Flyover Design & Construction Co.,ltd",
-    period: "April 2026 — June 2026",
+    period: "April 2026 — December 2026",
     current: true,
     desc: "Leading brand development, marketing strategies, and digital marketing campaigns to enhance market presence and drive business growth.",
   },
