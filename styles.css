@@ -88,12 +88,7 @@ input, textarea { font-family: inherit; }
 /* ============================================================
    TYPOGRAPHY
    ============================================================ */
-.gradient-text {
-  background: linear-gradient(90deg, #38bdf8 0%, #2dd4bf 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+.gradient-text { color: var(--sonic-bright, #1e90ff); }
 
 .section-title {
   font-family: var(--font-heading);
@@ -1537,11 +1532,6 @@ body { isolation: isolate; }
 #hero { background: linear-gradient(100deg, rgba(0,0,0,.36), rgba(0,0,0,.17) 62%, transparent); }
 main > section:not(#hero) { background: rgba(4,9,26,.78); }
 main > section.bg-alt:not(#hero) { background: rgba(10,19,38,.88); }
-.gradient-text {
-  background-image: linear-gradient(90deg, var(--sonic-bright) 0%, var(--sonic-deep) 57%, var(--sonic-black) 100%);
-  -webkit-text-stroke: .65px var(--primary-300);
-}
-.gradient-text .cursor { -webkit-text-stroke: 0; }
 .wallpaper-toggle {
   position: absolute; bottom: .5rem; right: max(1rem, calc((100vw - 70rem) / 2));
   z-index: 11; display: grid; place-items: center; width: 44px; height: 44px;
