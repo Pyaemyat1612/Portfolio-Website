@@ -1562,3 +1562,50 @@ main > section.bg-alt:not(#hero) { background: rgba(10,19,38,.88); }
 @media (forced-colors: active) {
   .gradient-text { background: none; color: CanvasText; -webkit-text-stroke: 0; }
 }
+
+/* Featured professional diploma, shared by both certificate lists. */
+.cert-card--diploma {
+  grid-column: 1 / -1;
+  min-width: 0;
+  scroll-margin-top: 6rem;
+  border-color: rgba(30, 144, 255, .5);
+  border-inline-start: 4px solid #1e90ff;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: linear-gradient(115deg, rgba(30, 144, 255, .16), transparent 72%), var(--bg-950);
+}
+.cert-card--diploma .cert-icon { flex-shrink: 0; }
+.cert-card--diploma .cert-card-top > div:last-child { min-width: 0; }
+.cert-card--diploma .cert-title {
+  font: 700 clamp(1.15rem, 3.5vw, 1.8rem)/1.2 var(--font-heading);
+  overflow-wrap: anywhere;
+}
+.cert-diploma-badge {
+  display: inline-block;
+  margin-bottom: .5rem;
+  color: #a8ceff;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.cert-diploma-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .65rem;
+  margin: 1rem 0 0;
+}
+.cert-diploma-meta > div {
+  min-width: 0;
+  padding: .75rem .85rem;
+  border: 1px solid rgba(109, 177, 255, .25);
+  border-radius: .75rem;
+  background: rgba(0, 0, 0, .22);
+}
+.cert-diploma-meta dt { color: #aec9e9; font-size: .8rem; }
+.cert-diploma-meta dd {
+  margin: .25rem 0 0;
+  color: #f3f8ff;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
