@@ -22,6 +22,7 @@
     .featured-credential-label { margin-bottom: .35rem; color: #9ccaff; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
     .featured-credential-number { margin-top: .65rem; color: #c8d5ea; font-size: .85rem; overflow-wrap: anywhere; }
     .featured-credential-number code { font-size: inherit; color: #e4efff; }
+    #certs-grid + .featured-credential { margin-top: 1.5rem; }
     .added-certificate-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-bottom: 1.5rem; }
     .added-certificate-grid .featured-credential { margin-bottom: 0; }
     @media (min-width: 760px) { .added-certificate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -39,6 +40,7 @@
           <h1 class="section-title" id="certificates-title">Certificates <span class="gradient-text">&amp; Diplomas</span></h1>
           <p class="section-desc">Professional certifications and academic credentials.</p>
         </div>
+        <div class="certs-grid" id="certs-grid"></div>
         <article class="cert-card featured-credential" id="marketing-management" aria-labelledby="marketing-management-title">
           <div class="cert-card-top">
             <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
@@ -116,7 +118,6 @@
             <p class="featured-credential-number"><span>Certificate Number:</span> <code>HEyOMDYIGr</code></p>
           </article>
         </div>
-        <div class="certs-grid" id="certs-grid"></div>
         <noscript><p>Enable JavaScript to view the credential list. You can also contact me to request credential details.</p></noscript>
         <div class="section-cta">
           <p class="section-cta-note">Credential copies and the full résumé are available on request.</p>
