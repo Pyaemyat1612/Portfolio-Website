@@ -133,14 +133,6 @@ const PROJECTS = [
 
 const CERTIFICATES = [
   {
-    icon: "ri-building-line",
-    title: "ABE Level 4 Diploma in Business Management",
-    issuer: "UK Pathway",
-    year: "2026",
-    desc: "Comprehensive business administration qualification covering management principles, marketing, human resources, and operations from a UK-accredited awarding body.",
-    cid: "ABE-UKP-2023-L4",
-  },
-  {
     icon: "ri-medal-line",
     title: "Professional Diploma in Marketing and Brand Management (Distinction)",
     issuer: "Strategy First International College",
