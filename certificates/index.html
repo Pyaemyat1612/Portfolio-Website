@@ -22,10 +22,24 @@
     .featured-credential-label { margin-bottom: .35rem; color: #9ccaff; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
     .featured-credential-number { margin-top: .65rem; color: #c8d5ea; font-size: .85rem; overflow-wrap: anywhere; }
     .featured-credential-number code { font-size: inherit; color: #e4efff; }
-    #certs-grid + .featured-credential { margin-top: 1.5rem; }
+    @media (width < 1024px) { #certs-grid + .featured-credential { margin-top: 1.5rem; } }
     .added-certificate-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-bottom: 1.5rem; }
     .added-certificate-grid .featured-credential { margin-bottom: 0; }
     @media (min-width: 760px) { .added-certificate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .certificate-index-grid { display: contents; }
+    /* Keep all index credentials in one grid on desktop only. */
+    @media (min-width: 1024px) {
+      .certificate-index-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
+        align-items: stretch;
+        gap: 1.25rem;
+        margin-bottom: 1.5rem;
+      }
+      .certificate-index-grid > :is(.certs-grid, .added-certificate-grid) { display: contents; }
+      .certificate-index-grid > .featured-credential { margin-block: 0; }
+    }
   </style>
 </head>
 <body>
@@ -40,187 +54,189 @@
           <h1 class="section-title" id="certificates-title">Certificates <span class="gradient-text">&amp; Diplomas</span></h1>
           <p class="section-desc">Professional certifications and academic credentials.</p>
         </div>
-        <div class="certs-grid" id="certs-grid"></div>
-        <article class="cert-card featured-credential" id="marketing-management" aria-labelledby="marketing-management-title">
-          <div class="cert-card-top">
-            <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
-            <div>
-              <p class="featured-credential-label">Module Certificate</p>
-              <h2 class="cert-title" id="marketing-management-title">Certificate in Marketing Management</h2>
-              <p class="cert-issuer">Strategy First International College</p>
+        <div class="certificate-index-grid">
+          <div class="certs-grid" id="certs-grid"></div>
+          <article class="cert-card featured-credential" id="marketing-management" aria-labelledby="marketing-management-title">
+            <div class="cert-card-top">
+              <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
+              <div>
+                <p class="featured-credential-label">Module Certificate</p>
+                <h2 class="cert-title" id="marketing-management-title">Certificate in Marketing Management</h2>
+                <p class="cert-issuer">Strategy First International College</p>
+              </div>
             </div>
+            <div class="cert-footer">
+              <i class="ri-calendar-line" aria-hidden="true"></i>
+              <span>Issued <time datetime="2025-11-07">November 7, 2025</time></span>
+            </div>
+            <p class="featured-credential-number"><span>Certificate Number:</span> <code>AfUeTw6BEU</code></p>
+          </article>
+          <div class="added-certificate-grid">
+            <article class="cert-card featured-credential" id="ethics-contemporary-marketing" aria-labelledby="ethics-contemporary-marketing-title">
+              <div class="cert-card-top">
+                <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
+                <div>
+                  <p class="featured-credential-label">Module Certificate</p>
+                  <h2 class="cert-title" id="ethics-contemporary-marketing-title">Certificate in Ethics &amp; Contemporary Issues in Marketing</h2>
+                  <p class="cert-issuer">Strategy First International College</p>
+                </div>
+              </div>
+              <div class="cert-footer">
+                <i class="ri-calendar-line" aria-hidden="true"></i>
+                <span>Issued <time datetime="2026-03-06">March 6, 2026</time></span>
+              </div>
+              <p class="featured-credential-number"><span>Certificate Number:</span> <code>cvTGP33dz5</code></p>
+            </article>
+            <article class="cert-card featured-credential" id="digital-marketing-certificate" aria-labelledby="digital-marketing-certificate-title">
+              <div class="cert-card-top">
+                <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
+                <div>
+                  <p class="featured-credential-label">Module Certificate</p>
+                  <h2 class="cert-title" id="digital-marketing-certificate-title">Certificate in Digital Marketing</h2>
+                  <p class="cert-issuer">Strategy First International College</p>
+                </div>
+              </div>
+              <div class="cert-footer">
+                <i class="ri-calendar-line" aria-hidden="true"></i>
+                <span>Issued <time datetime="2026-07-04">July 4, 2026</time></span>
+              </div>
+              <p class="featured-credential-number"><span>Certificate Number:</span> <code>JnFMHxRxAC</code></p>
+            </article>
+            <article class="cert-card featured-credential" id="marketing-sales-management" aria-labelledby="marketing-sales-management-title">
+              <div class="cert-card-top">
+                <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
+                <div>
+                  <p class="featured-credential-label">Module Certificate</p>
+                  <h2 class="cert-title" id="marketing-sales-management-title">Certificate in Marketing with Sales Management</h2>
+                  <p class="cert-issuer">Strategy First International College</p>
+                </div>
+              </div>
+              <div class="cert-footer">
+                <i class="ri-calendar-line" aria-hidden="true"></i>
+                <span>Issued <time datetime="2026-06-01">June 1, 2026</time></span>
+              </div>
+              <p class="featured-credential-number"><span>Certificate Number:</span> <code>K2326m5khC</code></p>
+            </article>
+            <article class="cert-card featured-credential" id="brand-marketing-communications" aria-labelledby="brand-marketing-communications-title">
+              <div class="cert-card-top">
+                <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
+                <div>
+                  <p class="featured-credential-label">Module Certificate</p>
+                  <h2 class="cert-title" id="brand-marketing-communications-title">Certificate in Brand and Marketing Communications</h2>
+                  <p class="cert-issuer">Strategy First International College</p>
+                </div>
+              </div>
+              <div class="cert-footer">
+                <i class="ri-calendar-line" aria-hidden="true"></i>
+                <span>Issued <time datetime="2026-01-22">January 22, 2026</time></span>
+              </div>
+              <p class="featured-credential-number"><span>Certificate Number:</span> <code>HEyOMDYIGr</code></p>
+            </article>
+            <article class="cert-card featured-credential" id="certificate-in-marketing" aria-labelledby="certificate-in-marketing-title">
+              <div class="cert-card-top">
+                <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
+                <div>
+                  <p class="featured-credential-label">Certificate</p>
+                  <h2 class="cert-title" id="certificate-in-marketing-title">Certificate in Digital Ads Advanced</h2>
+                  <p class="cert-issuer">Strategy First International College (SFUx)</p>
+                </div>
+              </div>
+              <div class="cert-footer">
+                <i class="ri-calendar-line" aria-hidden="true"></i>
+                <span>Issued <time datetime="2026-05-29">May 29, 2026</time></span>
+              </div>
+              <p class="featured-credential-number"><span>Valid Certificate ID:</span> <code>1CC23047</code></p>
+            </article>
+            <article class="cert-card featured-credential" id="digital-ads-fundamentals" aria-labelledby="digital-ads-fundamentals-title">
+              <div class="cert-card-top">
+                <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
+                <div>
+                  <p class="featured-credential-label">Certificate</p>
+                  <h2 class="cert-title" id="digital-ads-fundamentals-title">Certificate in Digital Ads Fundamentals</h2>
+                  <p class="cert-issuer">Strategy First International College (SFUx)</p>
+                </div>
+              </div>
+              <div class="cert-footer">
+                <i class="ri-calendar-line" aria-hidden="true"></i>
+                <span>Issued <time datetime="2024-12-02">December 2, 2024</time></span>
+              </div>
+              <p class="featured-credential-number"><span>Valid Certificate ID:</span> <code>1CC17450</code></p>
+            </article>
+            <article class="cert-card featured-credential" id="digital-marketing-communications-practice" aria-labelledby="digital-marketing-communications-practice-title">
+              <div class="cert-card-top">
+                <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
+                <div>
+                  <p class="featured-credential-label">Certificate</p>
+                  <h2 class="cert-title" id="digital-marketing-communications-practice-title">Certificate in Digital Marketing Communications in Practice</h2>
+                  <p class="cert-issuer">Strategy First International College (SFUx)</p>
+                </div>
+              </div>
+              <div class="cert-footer">
+                <i class="ri-calendar-line" aria-hidden="true"></i>
+                <span>Issued <time datetime="2025-01-26">January 26, 2025</time></span>
+              </div>
+              <p class="featured-credential-number"><span>Valid Certificate ID:</span> <code>1CC17845</code></p>
+            </article>
+            <article class="cert-card featured-credential" id="sfux-certificate-in-marketing" aria-labelledby="sfux-certificate-in-marketing-title">
+              <div class="cert-card-top">
+                <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
+                <div>
+                  <p class="featured-credential-label">Certificate</p>
+                  <h2 class="cert-title" id="sfux-certificate-in-marketing-title">Certificate in Marketing</h2>
+                  <p class="cert-issuer">Strategy First International College (SFUx)</p>
+                </div>
+              </div>
+              <div class="cert-footer">
+                <i class="ri-calendar-line" aria-hidden="true"></i>
+                <span>Issued <time datetime="2025-01-09">January 9, 2025</time></span>
+              </div>
+              <p class="featured-credential-number"><span>Valid Certificate ID:</span> <code>1CC17733</code></p>
+            </article>
+            <article class="cert-card featured-credential" id="ga4-marketing-data-analytics" aria-labelledby="ga4-marketing-data-analytics-title">
+              <div class="cert-card-top">
+                <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
+                <div>
+                  <p class="featured-credential-label">Certificate</p>
+                  <h2 class="cert-title" id="ga4-marketing-data-analytics-title">Certificate in Google Analytics (GA4) and Marketing Data Analytics</h2>
+                  <p class="cert-issuer">Wai Lin Learn Business Intelligence</p>
+                </div>
+              </div>
+              <div class="cert-footer">
+                <i class="ri-calendar-line" aria-hidden="true"></i>
+                <span>Issued <time datetime="2025-08-10">August 10, 2025</time></span>
+              </div>
+              <p class="featured-credential-number"><span>Certificate ID:</span> <code>MKT - 2025 - 0186</code></p>
+            </article>
+            <article class="cert-card featured-credential" id="odoo-erp-functional-class" aria-labelledby="odoo-erp-functional-class-title">
+              <div class="cert-card-top">
+                <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
+                <div>
+                  <p class="featured-credential-label">Certificate</p>
+                  <h2 class="cert-title" id="odoo-erp-functional-class-title">Certificate of Odoo ERP Functional Class</h2>
+                  <p class="cert-issuer">Asia Matrix</p>
+                </div>
+              </div>
+              <div class="cert-footer">
+                <i class="ri-calendar-line" aria-hidden="true"></i>
+                <span>Date of Award: <time datetime="2024-07-15">July 15, 2024</time></span>
+              </div>
+            </article>
+            <article class="cert-card featured-credential" id="personal-selling-promotion-skills" aria-labelledby="personal-selling-promotion-skills-title">
+              <div class="cert-card-top">
+                <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
+                <div>
+                  <p class="featured-credential-label">Certificate</p>
+                  <h2 class="cert-title" id="personal-selling-promotion-skills-title">Certificate in Boosting Personal Selling and Promotion Skills for Digital Era</h2>
+                  <p class="cert-issuer">Emily's Sharing Education Cetre</p>
+                </div>
+              </div>
+              <div class="cert-footer">
+                <i class="ri-calendar-line" aria-hidden="true"></i>
+                <span>Date of Award: <time datetime="2024-12-22">December 22, 2024</time></span>
+              </div>
+              <p class="featured-credential-number"><span>Certificate No.:</span> <code>CSR/12242/011</code></p>
+            </article>
           </div>
-          <div class="cert-footer">
-            <i class="ri-calendar-line" aria-hidden="true"></i>
-            <span>Issued <time datetime="2025-11-07">November 7, 2025</time></span>
-          </div>
-          <p class="featured-credential-number"><span>Certificate Number:</span> <code>AfUeTw6BEU</code></p>
-        </article>
-        <div class="added-certificate-grid">
-          <article class="cert-card featured-credential" id="ethics-contemporary-marketing" aria-labelledby="ethics-contemporary-marketing-title">
-            <div class="cert-card-top">
-              <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
-              <div>
-                <p class="featured-credential-label">Module Certificate</p>
-                <h2 class="cert-title" id="ethics-contemporary-marketing-title">Certificate in Ethics &amp; Contemporary Issues in Marketing</h2>
-                <p class="cert-issuer">Strategy First International College</p>
-              </div>
-            </div>
-            <div class="cert-footer">
-              <i class="ri-calendar-line" aria-hidden="true"></i>
-              <span>Issued <time datetime="2026-03-06">March 6, 2026</time></span>
-            </div>
-            <p class="featured-credential-number"><span>Certificate Number:</span> <code>cvTGP33dz5</code></p>
-          </article>
-          <article class="cert-card featured-credential" id="digital-marketing-certificate" aria-labelledby="digital-marketing-certificate-title">
-            <div class="cert-card-top">
-              <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
-              <div>
-                <p class="featured-credential-label">Module Certificate</p>
-                <h2 class="cert-title" id="digital-marketing-certificate-title">Certificate in Digital Marketing</h2>
-                <p class="cert-issuer">Strategy First International College</p>
-              </div>
-            </div>
-            <div class="cert-footer">
-              <i class="ri-calendar-line" aria-hidden="true"></i>
-              <span>Issued <time datetime="2026-07-04">July 4, 2026</time></span>
-            </div>
-            <p class="featured-credential-number"><span>Certificate Number:</span> <code>JnFMHxRxAC</code></p>
-          </article>
-          <article class="cert-card featured-credential" id="marketing-sales-management" aria-labelledby="marketing-sales-management-title">
-            <div class="cert-card-top">
-              <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
-              <div>
-                <p class="featured-credential-label">Module Certificate</p>
-                <h2 class="cert-title" id="marketing-sales-management-title">Certificate in Marketing with Sales Management</h2>
-                <p class="cert-issuer">Strategy First International College</p>
-              </div>
-            </div>
-            <div class="cert-footer">
-              <i class="ri-calendar-line" aria-hidden="true"></i>
-              <span>Issued <time datetime="2026-06-01">June 1, 2026</time></span>
-            </div>
-            <p class="featured-credential-number"><span>Certificate Number:</span> <code>K2326m5khC</code></p>
-          </article>
-          <article class="cert-card featured-credential" id="brand-marketing-communications" aria-labelledby="brand-marketing-communications-title">
-            <div class="cert-card-top">
-              <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
-              <div>
-                <p class="featured-credential-label">Module Certificate</p>
-                <h2 class="cert-title" id="brand-marketing-communications-title">Certificate in Brand and Marketing Communications</h2>
-                <p class="cert-issuer">Strategy First International College</p>
-              </div>
-            </div>
-            <div class="cert-footer">
-              <i class="ri-calendar-line" aria-hidden="true"></i>
-              <span>Issued <time datetime="2026-01-22">January 22, 2026</time></span>
-            </div>
-            <p class="featured-credential-number"><span>Certificate Number:</span> <code>HEyOMDYIGr</code></p>
-          </article>
-          <article class="cert-card featured-credential" id="certificate-in-marketing" aria-labelledby="certificate-in-marketing-title">
-            <div class="cert-card-top">
-              <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
-              <div>
-                <p class="featured-credential-label">Certificate</p>
-                <h2 class="cert-title" id="certificate-in-marketing-title">Certificate in Digital Ads Advanced</h2>
-                <p class="cert-issuer">Strategy First International College (SFUx)</p>
-              </div>
-            </div>
-            <div class="cert-footer">
-              <i class="ri-calendar-line" aria-hidden="true"></i>
-              <span>Issued <time datetime="2026-05-29">May 29, 2026</time></span>
-            </div>
-            <p class="featured-credential-number"><span>Valid Certificate ID:</span> <code>1CC23047</code></p>
-          </article>
-          <article class="cert-card featured-credential" id="digital-ads-fundamentals" aria-labelledby="digital-ads-fundamentals-title">
-            <div class="cert-card-top">
-              <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
-              <div>
-                <p class="featured-credential-label">Certificate</p>
-                <h2 class="cert-title" id="digital-ads-fundamentals-title">Certificate in Digital Ads Fundamentals</h2>
-                <p class="cert-issuer">Strategy First International College (SFUx)</p>
-              </div>
-            </div>
-            <div class="cert-footer">
-              <i class="ri-calendar-line" aria-hidden="true"></i>
-              <span>Issued <time datetime="2024-12-02">December 2, 2024</time></span>
-            </div>
-            <p class="featured-credential-number"><span>Valid Certificate ID:</span> <code>1CC17450</code></p>
-          </article>
-          <article class="cert-card featured-credential" id="digital-marketing-communications-practice" aria-labelledby="digital-marketing-communications-practice-title">
-            <div class="cert-card-top">
-              <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
-              <div>
-                <p class="featured-credential-label">Certificate</p>
-                <h2 class="cert-title" id="digital-marketing-communications-practice-title">Certificate in Digital Marketing Communications in Practice</h2>
-                <p class="cert-issuer">Strategy First International College (SFUx)</p>
-              </div>
-            </div>
-            <div class="cert-footer">
-              <i class="ri-calendar-line" aria-hidden="true"></i>
-              <span>Issued <time datetime="2025-01-26">January 26, 2025</time></span>
-            </div>
-            <p class="featured-credential-number"><span>Valid Certificate ID:</span> <code>1CC17845</code></p>
-          </article>
-          <article class="cert-card featured-credential" id="sfux-certificate-in-marketing" aria-labelledby="sfux-certificate-in-marketing-title">
-            <div class="cert-card-top">
-              <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
-              <div>
-                <p class="featured-credential-label">Certificate</p>
-                <h2 class="cert-title" id="sfux-certificate-in-marketing-title">Certificate in Marketing</h2>
-                <p class="cert-issuer">Strategy First International College (SFUx)</p>
-              </div>
-            </div>
-            <div class="cert-footer">
-              <i class="ri-calendar-line" aria-hidden="true"></i>
-              <span>Issued <time datetime="2025-01-09">January 9, 2025</time></span>
-            </div>
-            <p class="featured-credential-number"><span>Valid Certificate ID:</span> <code>1CC17733</code></p>
-          </article>
-          <article class="cert-card featured-credential" id="ga4-marketing-data-analytics" aria-labelledby="ga4-marketing-data-analytics-title">
-            <div class="cert-card-top">
-              <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
-              <div>
-                <p class="featured-credential-label">Certificate</p>
-                <h2 class="cert-title" id="ga4-marketing-data-analytics-title">Certificate in Google Analytics (GA4) and Marketing Data Analytics</h2>
-                <p class="cert-issuer">Wai Lin Learn Business Intelligence</p>
-              </div>
-            </div>
-            <div class="cert-footer">
-              <i class="ri-calendar-line" aria-hidden="true"></i>
-              <span>Issued <time datetime="2025-08-10">August 10, 2025</time></span>
-            </div>
-            <p class="featured-credential-number"><span>Certificate ID:</span> <code>MKT - 2025 - 0186</code></p>
-          </article>
-          <article class="cert-card featured-credential" id="odoo-erp-functional-class" aria-labelledby="odoo-erp-functional-class-title">
-            <div class="cert-card-top">
-              <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
-              <div>
-                <p class="featured-credential-label">Certificate</p>
-                <h2 class="cert-title" id="odoo-erp-functional-class-title">Certificate of Odoo ERP Functional Class</h2>
-                <p class="cert-issuer">Asia Matrix</p>
-              </div>
-            </div>
-            <div class="cert-footer">
-              <i class="ri-calendar-line" aria-hidden="true"></i>
-              <span>Date of Award: <time datetime="2024-07-15">July 15, 2024</time></span>
-            </div>
-          </article>
-          <article class="cert-card featured-credential" id="personal-selling-promotion-skills" aria-labelledby="personal-selling-promotion-skills-title">
-            <div class="cert-card-top">
-              <div class="cert-icon" aria-hidden="true"><i class="ri-award-line"></i></div>
-              <div>
-                <p class="featured-credential-label">Certificate</p>
-                <h2 class="cert-title" id="personal-selling-promotion-skills-title">Certificate in Boosting Personal Selling and Promotion Skills for Digital Era</h2>
-                <p class="cert-issuer">Emily's Sharing Education Cetre</p>
-              </div>
-            </div>
-            <div class="cert-footer">
-              <i class="ri-calendar-line" aria-hidden="true"></i>
-              <span>Date of Award: <time datetime="2024-12-22">December 22, 2024</time></span>
-            </div>
-            <p class="featured-credential-number"><span>Certificate No.:</span> <code>CSR/12242/011</code></p>
-          </article>
         </div>
         <noscript><p>Enable JavaScript to view the credential list. You can also contact me to request credential details.</p></noscript>
         <div class="section-cta">
