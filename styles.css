@@ -1035,7 +1035,6 @@ section { padding: 5rem 0; }
   transition: border-color 0.2s;
 }
 
-.cert-card:hover { border-color: rgba(37,99,235,.3); }
 
 .cert-card-top {
   display: flex;
@@ -1058,7 +1057,6 @@ section { padding: 5rem 0; }
   transition: background 0.2s;
 }
 
-.cert-card:hover .cert-icon { background: rgba(37,99,235,.2); }
 
 .cert-title {
   font-size: 0.9375rem;
@@ -1068,7 +1066,6 @@ section { padding: 5rem 0; }
   transition: color 0.2s;
 }
 
-.cert-card:hover .cert-title { color: var(--primary-400); }
 
 .cert-issuer {
   font-size: 0.75rem;
@@ -1558,8 +1555,6 @@ main > section.bg-alt:not(#hero) { background: rgba(10,19,38,.88); }
   min-width: 0;
   scroll-margin-top: 6rem;
   color: #fff;
-  border-color: rgba(30, 144, 255, .42);
-  border-inline-start: 3px solid #1e90ff;
 }
 .cert-card.cert-card--diploma :is(.cert-title, .cert-issuer, .cert-desc, .cert-diploma-meta dt, .cert-diploma-meta dd) {
   color: #fff;
