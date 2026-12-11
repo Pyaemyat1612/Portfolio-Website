@@ -138,6 +138,7 @@ const CERTIFICATES = [
     icon: "ri-medal-line",
     title: "Professional Diploma in Marketing and Brand Management (Distinction)",
     cardId: "marketing-brand-management-diploma",
+    collapsibleSummary: true,
     distinction: true,
     award: {
       studentId: "2025D0907",
@@ -288,7 +289,15 @@ function renderCertificates() {
           </p>
         </div>
       </div>
-      ${c.desc ? `<p class="cert-desc">${c.desc}</p>` : ""}
+      ${c.desc ? (c.collapsibleSummary ? `
+      <details class="cert-summary">
+        <summary class="cert-summary-toggle" aria-label="Diploma summary">
+          <span class="cert-summary-preview" aria-hidden="true">${c.desc}</span>
+          <span class="cert-summary-close" aria-hidden="true">Show less</span>
+          <span class="cert-summary-chevron" aria-hidden="true"></span>
+        </summary>
+        <p class="cert-desc">${c.desc}</p>
+      </details>` : `<p class="cert-desc">${c.desc}</p>`) : ""}
       ${c.award ? `<dl class="cert-diploma-meta">
         ${c.award.studentId ? `<div><dt>Student ID</dt><dd>${c.award.studentId}</dd></div>` : ""}
         <div><dt>Certificate No.</dt><dd>${c.award.certificateNo}</dd></div>
