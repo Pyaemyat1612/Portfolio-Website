@@ -232,7 +232,7 @@
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-analysis">Analysis</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-roi-measurement">ROI Measurement</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-optimization">Optimization</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Reporting<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-reporting">Reporting</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Profitability Analysis<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Growth Evaluation<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Review<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -259,7 +259,7 @@
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-analysis" tabindex="-1">Analysis</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-roi-measurement" tabindex="-1">ROI Measurement</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-optimization" tabindex="-1">Optimization</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Reporting<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-reporting" tabindex="-1">Reporting</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Profitability Analysis<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Growth Evaluation<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Review<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -497,7 +497,20 @@
             <button type="button" class="workflow-dialog-close" aria-label="Close Optimization" autofocus>×</button>
             <h2 id="workflow-optimization-title">18. Optimization</h2>
             <p id="workflow-optimization-desc">Improve strategies, processes, and performance to maximize efficiency and results.</p>
-            <p class="workflow-dialog-next">19. Reporting</p>
+            <div class="workflow-dialog-next">
+              <button type="button" class="workflow-dialog-next-button" data-workflow-next="workflow-reporting" aria-haspopup="dialog" aria-controls="workflow-reporting">
+                <span>19. Reporting</span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </dialog>
+
+        <dialog class="workflow-dialog" id="workflow-reporting" aria-labelledby="workflow-reporting-title" aria-describedby="workflow-reporting-desc">
+          <div class="workflow-dialog-content">
+            <button type="button" class="workflow-dialog-close" aria-label="Close Reporting" autofocus>×</button>
+            <h2 id="workflow-reporting-title">19. Reporting</h2>
+            <p id="workflow-reporting-desc">Communicate key performance metrics, business insights, and strategic outcomes.</p>
+            <p class="workflow-dialog-next">20. Profitability Analysis</p>
           </div>
         </dialog>
 
