@@ -223,7 +223,7 @@
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-planning">Planning</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-leadership">Leadership</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-management">Management</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Execution<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-execution">Execution</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Monitoring<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Lead Generation<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Sales Conversion<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -250,7 +250,7 @@
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-planning" tabindex="-1">Planning</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-leadership" tabindex="-1">Leadership</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-management" tabindex="-1">Management</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Execution<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-execution" tabindex="-1">Execution</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Monitoring<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Lead Generation<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Sales Conversion<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -380,7 +380,20 @@
             <button type="button" class="workflow-dialog-close" aria-label="Close Management" autofocus>×</button>
             <h2 id="workflow-management-title">09. Management</h2>
             <p id="workflow-management-desc">Manage people, resources, processes, and operations to ensure efficiency and effectiveness.</p>
-            <p class="workflow-dialog-next">10. Execution</p>
+            <div class="workflow-dialog-next">
+              <button type="button" class="workflow-dialog-next-button" data-workflow-next="workflow-execution" aria-haspopup="dialog" aria-controls="workflow-execution">
+                <span>10. Execution</span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </dialog>
+
+        <dialog class="workflow-dialog" id="workflow-execution" aria-labelledby="workflow-execution-title" aria-describedby="workflow-execution-desc">
+          <div class="workflow-dialog-content">
+            <button type="button" class="workflow-dialog-close" aria-label="Close Execution" autofocus>×</button>
+            <h2 id="workflow-execution-title">10. Execution</h2>
+            <p id="workflow-execution-desc">Implement strategies and action plans effectively to deliver measurable results.</p>
+            <p class="workflow-dialog-next">11. Monitoring</p>
           </div>
         </dialog>
 
