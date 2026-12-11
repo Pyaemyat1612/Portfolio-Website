@@ -237,7 +237,7 @@
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-growth-evaluation">Growth Evaluation</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-review">Review</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-scaling">Scaling</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Reinvestment<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-reinvestment">Reinvestment</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Next Strategy<span class="workflow-arrow" aria-hidden="true">→</span></li>
               </ol>
               <ol class="workflow-list workflow-copy" aria-hidden="true">
@@ -264,7 +264,7 @@
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-growth-evaluation" tabindex="-1">Growth Evaluation</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-review" tabindex="-1">Review</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-scaling" tabindex="-1">Scaling</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Reinvestment<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-reinvestment" tabindex="-1">Reinvestment</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Next Strategy<span class="workflow-arrow" aria-hidden="true">→</span></li>
               </ol>
             </div>
@@ -562,7 +562,20 @@
             <button type="button" class="workflow-dialog-close" aria-label="Close Scaling" autofocus>×</button>
             <h2 id="workflow-scaling-title">23. Scaling</h2>
             <p id="workflow-scaling-desc">Expand successful and profitable strategies, operations, and business opportunities.</p>
-            <p class="workflow-dialog-next">24. Reinvestment</p>
+            <div class="workflow-dialog-next">
+              <button type="button" class="workflow-dialog-next-button" data-workflow-next="workflow-reinvestment" aria-haspopup="dialog" aria-controls="workflow-reinvestment">
+                <span>24. Reinvestment</span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </dialog>
+
+        <dialog class="workflow-dialog" id="workflow-reinvestment" aria-labelledby="workflow-reinvestment-title" aria-describedby="workflow-reinvestment-desc">
+          <div class="workflow-dialog-content">
+            <button type="button" class="workflow-dialog-close" aria-label="Close Reinvestment" autofocus>×</button>
+            <h2 id="workflow-reinvestment-title">24. Reinvestment</h2>
+            <p id="workflow-reinvestment-desc">Reinvest profits and resources into initiatives that support sustainable growth.</p>
+            <p class="workflow-dialog-next">25. Next Strategy</p>
           </div>
         </dialog>
 
