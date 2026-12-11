@@ -228,7 +228,7 @@
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-lead-generation">Lead Generation</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-sales-conversion">Sales Conversion</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-customer-retention">Customer Retention</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Revenue Generation<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-revenue-generation">Revenue Generation</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Analysis<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>ROI Measurement<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Optimization<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -255,7 +255,7 @@
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-lead-generation" tabindex="-1">Lead Generation</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-sales-conversion" tabindex="-1">Sales Conversion</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-customer-retention" tabindex="-1">Customer Retention</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Revenue Generation<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-revenue-generation" tabindex="-1">Revenue Generation</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Analysis<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>ROI Measurement<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Optimization<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -445,7 +445,20 @@
             <button type="button" class="workflow-dialog-close" aria-label="Close Customer Retention" autofocus>×</button>
             <h2 id="workflow-customer-retention-title">14. Customer Retention</h2>
             <p id="workflow-customer-retention-desc">Build customer loyalty, strengthen relationships, and encourage repeat business.</p>
-            <p class="workflow-dialog-next">15. Revenue Generation</p>
+            <div class="workflow-dialog-next">
+              <button type="button" class="workflow-dialog-next-button" data-workflow-next="workflow-revenue-generation" aria-haspopup="dialog" aria-controls="workflow-revenue-generation">
+                <span>15. Revenue Generation</span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </dialog>
+
+        <dialog class="workflow-dialog" id="workflow-revenue-generation" aria-labelledby="workflow-revenue-generation-title" aria-describedby="workflow-revenue-generation-desc">
+          <div class="workflow-dialog-content">
+            <button type="button" class="workflow-dialog-close" aria-label="Close Revenue Generation" autofocus>×</button>
+            <h2 id="workflow-revenue-generation-title">15. Revenue Generation</h2>
+            <p id="workflow-revenue-generation-desc">Generate sustainable revenue through effective marketing and sales activities.</p>
+            <p class="workflow-dialog-next">16. Analysis</p>
           </div>
         </dialog>
 
