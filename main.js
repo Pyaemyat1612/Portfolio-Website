@@ -410,6 +410,28 @@ function initScrollSpy() {
 }
 
 
+function initWorkflow() {
+  const panel = document.querySelector(".workflow-panel");
+  if (!panel) return;
+  const steps = panel.querySelector(".workflow-window");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let resumeTimer;
+
+  function pauseBriefly() {
+    if (reducedMotion.matches) return;
+    window.clearTimeout(resumeTimer);
+    panel.classList.add("is-tap-paused");
+    resumeTimer = window.setTimeout(() => panel.classList.remove("is-tap-paused"), 2000);
+  }
+
+  panel.addEventListener("click", pauseBriefly);
+  steps?.addEventListener("keydown", (event) => {
+    if (event.repeat || reducedMotion.matches || !["Enter", " "].includes(event.key)) return;
+    event.preventDefault();
+    pauseBriefly();
+  });
+}
+
 function initWallpaper() {
   const toggle = document.querySelector(".wallpaper-toggle");
   if (!toggle) return;
@@ -440,4 +462,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeader();
   initScrollSpy();
   initWallpaper();
+  initWorkflow();
 });
