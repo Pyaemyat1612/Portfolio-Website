@@ -219,7 +219,7 @@
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-kpi">KPI &amp; Target Setting</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-strategy">Strategy</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-budgeting">Budgeting</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Resource Allocation<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-resource-allocation">Resource Allocation</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Planning<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Leadership<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Management<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -246,7 +246,7 @@
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-kpi" tabindex="-1">KPI &amp; Target Setting</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-strategy" tabindex="-1">Strategy</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-budgeting" tabindex="-1">Budgeting</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Resource Allocation<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-resource-allocation" tabindex="-1">Resource Allocation</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Planning<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Leadership<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Management<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -328,7 +328,20 @@
             <button type="button" class="workflow-dialog-close" aria-label="Close Budgeting" autofocus>×</button>
             <h2 id="workflow-budgeting-title">05. Budgeting</h2>
             <p id="workflow-budgeting-desc">Plan and manage financial resources to maximize investment efficiency.</p>
-            <p class="workflow-dialog-next">06. Resource Allocation</p>
+            <div class="workflow-dialog-next">
+              <button type="button" class="workflow-dialog-next-button" data-workflow-next="workflow-resource-allocation" aria-haspopup="dialog" aria-controls="workflow-resource-allocation">
+                <span>06. Resource Allocation</span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </dialog>
+
+        <dialog class="workflow-dialog" id="workflow-resource-allocation" aria-labelledby="workflow-resource-allocation-title" aria-describedby="workflow-resource-allocation-desc">
+          <div class="workflow-dialog-content">
+            <button type="button" class="workflow-dialog-close" aria-label="Close Resource Allocation" autofocus>×</button>
+            <h2 id="workflow-resource-allocation-title">06. Resource Allocation</h2>
+            <p id="workflow-resource-allocation-desc">Allocate human, financial, technological, and operational resources effectively.</p>
+            <p class="workflow-dialog-next">07. Planning</p>
           </div>
         </dialog>
 
