@@ -227,7 +227,7 @@
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-monitoring">Monitoring</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-lead-generation">Lead Generation</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-sales-conversion">Sales Conversion</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Customer Retention<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-customer-retention">Customer Retention</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Revenue Generation<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Analysis<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>ROI Measurement<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -254,7 +254,7 @@
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-monitoring" tabindex="-1">Monitoring</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-lead-generation" tabindex="-1">Lead Generation</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-sales-conversion" tabindex="-1">Sales Conversion</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Customer Retention<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-customer-retention" tabindex="-1">Customer Retention</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Revenue Generation<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Analysis<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>ROI Measurement<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -432,7 +432,20 @@
             <button type="button" class="workflow-dialog-close" aria-label="Close Sales Conversion" autofocus>×</button>
             <h2 id="workflow-sales-conversion-title">13. Sales Conversion</h2>
             <p id="workflow-sales-conversion-desc">Convert potential customers into paying customers through effective sales strategies.</p>
-            <p class="workflow-dialog-next">14. Customer Retention</p>
+            <div class="workflow-dialog-next">
+              <button type="button" class="workflow-dialog-next-button" data-workflow-next="workflow-customer-retention" aria-haspopup="dialog" aria-controls="workflow-customer-retention">
+                <span>14. Customer Retention</span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </dialog>
+
+        <dialog class="workflow-dialog" id="workflow-customer-retention" aria-labelledby="workflow-customer-retention-title" aria-describedby="workflow-customer-retention-desc">
+          <div class="workflow-dialog-content">
+            <button type="button" class="workflow-dialog-close" aria-label="Close Customer Retention" autofocus>×</button>
+            <h2 id="workflow-customer-retention-title">14. Customer Retention</h2>
+            <p id="workflow-customer-retention-desc">Build customer loyalty, strengthen relationships, and encourage repeat business.</p>
+            <p class="workflow-dialog-next">15. Revenue Generation</p>
           </div>
         </dialog>
 
