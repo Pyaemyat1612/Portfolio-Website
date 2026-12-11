@@ -147,7 +147,7 @@ const CERTIFICATES = [
     },
     issuer: "Strategy First International College",
     year: "2026",
-    desc: "Advanced diploma specializing in brand strategy, consumer behavior, market positioning, and integrated marketing communications.",
+    desc: "Comprehensive study of Marketing Management, Brand and Marketing Communications, Digital Marketing, and Business Ethics and Sustainability. Developed knowledge in strategic marketing planning, market research, consumer behaviour, business growth strategies, brand development, integrated marketing communications, digital advertising, marketing technology, CRM, marketing analytics, corporate social responsibility (CSR), and sustainable marketing. Equipped with the knowledge and practical frameworks to support business development, brand growth, customer acquisition, marketing performance, and sustainable business success.",
   },
   {
     icon: "ri-award-line",
