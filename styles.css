@@ -1764,3 +1764,8 @@ main > section.bg-alt:not(#hero) { background: rgba(10,19,38,.88); }
 }
 #hero .hero-portrait-wrap { justify-content: center; }
 #hero .hero-portrait-wrap > .portrait-glow { position: absolute; inset-inline: 10%; margin: 0; }
+
+/* Match the muted supporting text on regular certificates without dimming the title. */
+#marketing-brand-management-diploma :is(.cert-issuer, .cert-desc, .cert-summary-preview, .cert-diploma-meta dt, .cert-diploma-meta dd) {
+  color: var(--fg-400);
+}
