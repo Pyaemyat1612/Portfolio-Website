@@ -226,7 +226,7 @@
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-execution">Execution</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-monitoring">Monitoring</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-lead-generation">Lead Generation</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Sales Conversion<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-sales-conversion">Sales Conversion</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Customer Retention<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Revenue Generation<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Analysis<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -253,7 +253,7 @@
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-execution" tabindex="-1">Execution</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-monitoring" tabindex="-1">Monitoring</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-lead-generation" tabindex="-1">Lead Generation</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Sales Conversion<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-sales-conversion" tabindex="-1">Sales Conversion</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Customer Retention<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Revenue Generation<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Analysis<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -419,7 +419,20 @@
             <button type="button" class="workflow-dialog-close" aria-label="Close Lead Generation" autofocus>×</button>
             <h2 id="workflow-lead-generation-title">12. Lead Generation</h2>
             <p id="workflow-lead-generation-desc">Attract and acquire qualified potential customers through targeted marketing activities.</p>
-            <p class="workflow-dialog-next">13. Sales Conversion</p>
+            <div class="workflow-dialog-next">
+              <button type="button" class="workflow-dialog-next-button" data-workflow-next="workflow-sales-conversion" aria-haspopup="dialog" aria-controls="workflow-sales-conversion">
+                <span>13. Sales Conversion</span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </dialog>
+
+        <dialog class="workflow-dialog" id="workflow-sales-conversion" aria-labelledby="workflow-sales-conversion-title" aria-describedby="workflow-sales-conversion-desc">
+          <div class="workflow-dialog-content">
+            <button type="button" class="workflow-dialog-close" aria-label="Close Sales Conversion" autofocus>×</button>
+            <h2 id="workflow-sales-conversion-title">13. Sales Conversion</h2>
+            <p id="workflow-sales-conversion-desc">Convert potential customers into paying customers through effective sales strategies.</p>
+            <p class="workflow-dialog-next">14. Customer Retention</p>
           </div>
         </dialog>
 
