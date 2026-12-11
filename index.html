@@ -216,7 +216,7 @@
               <ol class="workflow-list" role="list">
               <li><button class="workflow-read" type="button" data-workflow-research aria-haspopup="dialog" aria-controls="workflow-research">Research</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-objective">Objective Setting</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>KPI &amp; Target Setting<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-kpi">KPI &amp; Target Setting</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Strategy<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Budgeting<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Resource Allocation<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -243,7 +243,7 @@
               <ol class="workflow-list workflow-copy" aria-hidden="true">
               <li><button class="workflow-read" type="button" data-workflow-research aria-haspopup="dialog" aria-controls="workflow-research" tabindex="-1">Research</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-objective" tabindex="-1">Objective Setting</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>KPI &amp; Target Setting<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-kpi" tabindex="-1">KPI &amp; Target Setting</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Strategy<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Budgeting<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Resource Allocation<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -289,7 +289,20 @@
             <button type="button" class="workflow-dialog-close" aria-label="Close Objective Setting" autofocus>×</button>
             <h2 id="workflow-objective-title">02. Objective Setting</h2>
             <p id="workflow-objective-desc">Define clear business and marketing objectives aligned with organizational goals.</p>
-            <p class="workflow-dialog-next">03. KPI &amp; Target Setting</p>
+            <div class="workflow-dialog-next">
+              <button type="button" class="workflow-dialog-next-button" data-workflow-next="workflow-kpi" aria-haspopup="dialog" aria-controls="workflow-kpi">
+                <span>03. KPI &amp; Target Setting</span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </dialog>
+
+        <dialog class="workflow-dialog" id="workflow-kpi" aria-labelledby="workflow-kpi-title" aria-describedby="workflow-kpi-desc">
+          <div class="workflow-dialog-content">
+            <button type="button" class="workflow-dialog-close" aria-label="Close KPI &amp; Target Setting" autofocus>×</button>
+            <h2 id="workflow-kpi-title">03. KPI &amp; Target Setting</h2>
+            <p id="workflow-kpi-desc">Establish measurable performance indicators and targets to evaluate success.</p>
+            <p class="workflow-dialog-next">04. Strategy</p>
           </div>
         </dialog>
 
