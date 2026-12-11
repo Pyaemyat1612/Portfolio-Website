@@ -429,16 +429,23 @@ function initWorkflow() {
     if (typeof dialog.showModal !== "function") continue;
     dialogs.set(dialog.id, dialog);
 
-    function closeDialog() {
+    let nextDialog;
+    function closeDialog(destination) {
       if (!dialog.open || dialog.classList.contains("is-closing")) return;
+      nextDialog = destination;
       if (reducedMotion.matches) { dialog.close(); return; }
       dialog.classList.add("is-closing");
       window.setTimeout(() => dialog.close(), 160);
     }
 
-    dialog.querySelector(".workflow-dialog-close").addEventListener("click", closeDialog);
+    dialog.querySelector(".workflow-dialog-close").addEventListener("click", () => closeDialog());
     dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) closeDialog();
+      if (event.target === dialog) {
+        closeDialog();
+        return;
+      }
+      const destination = dialogs.get(event.target.closest("[data-workflow-next]")?.dataset.workflowNext);
+      if (destination && destination !== dialog) closeDialog(destination);
     });
     dialog.addEventListener("cancel", (event) => {
       event.preventDefault();
@@ -446,6 +453,12 @@ function initWorkflow() {
     });
     dialog.addEventListener("close", () => {
       dialog.classList.remove("is-closing");
+      if (nextDialog) {
+        const destination = nextDialog;
+        nextDialog = undefined;
+        if (!destination.open) destination.showModal();
+        return;
+      }
       steps?.focus({ preventScroll: true });
     });
   }

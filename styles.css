@@ -1712,3 +1712,26 @@ main > section.bg-alt:not(#hero) { background: rgba(10,19,38,.88); }
 @media (prefers-reduced-motion: reduce) {
   .workflow-dialog[open], .workflow-dialog[open].is-closing { animation: none; }
 }
+
+.workflow-dialog-next-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+  width: 100%;
+  min-height: 44px;
+  padding: .25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--sonic-bright, #1e90ff);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.workflow-dialog-next-button:hover span:first-child { text-decoration: underline; }
+.workflow-dialog-next-button:focus-visible {
+  outline: 2px solid var(--sonic-bright, #1e90ff);
+  outline-offset: 2px;
+  border-radius: .35rem;
+}
+.workflow-dialog-next-button span:last-child { font-size: 1.25rem; }
