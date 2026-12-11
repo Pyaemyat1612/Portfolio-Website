@@ -214,7 +214,7 @@
           <div class="workflow-window" tabindex="0" aria-label="Workflow steps">
             <div class="workflow-track">
               <ol class="workflow-list" role="list">
-              <li>Research<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" data-workflow-research aria-haspopup="dialog" aria-controls="workflow-research">Research</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Objective Setting<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>KPI &amp; Target Setting<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Strategy<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -241,7 +241,7 @@
               <li>Next Strategy<span class="workflow-arrow" aria-hidden="true">→</span></li>
               </ol>
               <ol class="workflow-list workflow-copy" aria-hidden="true">
-              <li>Research<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" data-workflow-research aria-haspopup="dialog" aria-controls="workflow-research" tabindex="-1">Research</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Objective Setting<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>KPI &amp; Target Setting<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Strategy<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -270,6 +270,15 @@
             </div>
           </div>
         </div>
+
+        <dialog class="workflow-dialog" id="workflow-research" aria-labelledby="workflow-research-title" aria-describedby="workflow-research-desc">
+          <div class="workflow-dialog-content">
+            <button type="button" class="workflow-dialog-close" aria-label="Close Research" autofocus>×</button>
+            <h2 id="workflow-research-title">Research</h2>
+            <p id="workflow-research-desc">Conduct market, customer, competitor, and business research to identify insights and growth opportunities.</p>
+            <p class="workflow-dialog-next">02. Objective Setting</p>
+          </div>
+        </dialog>
 
         <div class="about-grid">
           <div class="about-img-wrap">

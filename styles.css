@@ -1655,3 +1655,60 @@ main > section.bg-alt:not(#hero) { background: rgba(10,19,38,.88); }
   .workflow-list:not(.workflow-copy) li:last-child .workflow-arrow { visibility: hidden; margin-inline: .3rem; }
 }
 #about .about-badge .badge-sub { font-size: clamp(.9rem, 1.8vw, 1.05rem); line-height: 1.45; color: var(--fg-300); font-weight: 600; }
+
+.workflow-read {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0 .25rem;
+  min-height: 44px;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--sonic-bright, #1e90ff);
+  text-underline-offset: .25em;
+  cursor: pointer;
+}
+.workflow-read:focus-visible, .workflow-dialog-close:focus-visible {
+  outline: 2px solid var(--sonic-bright, #1e90ff);
+  outline-offset: -2px;
+  border-radius: .35rem;
+}
+.workflow-dialog {
+  inset: 0;
+  margin: auto;
+  width: min(31rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  border: 1px solid var(--bg-700);
+  border-radius: 1rem;
+  background: var(--bg-900);
+  color: var(--fg-300);
+  box-shadow: 0 1rem 4rem rgba(0, 0, 0, .5);
+}
+.workflow-dialog::backdrop { background: rgba(3, 8, 20, .78); }
+.workflow-dialog[open] { animation: workflow-dialog-in 190ms ease-out both; }
+.workflow-dialog[open].is-closing { animation: workflow-dialog-out 160ms ease-in both; }
+.workflow-dialog-content { position: relative; padding: 1.4rem; }
+.workflow-dialog h2 { padding-inline-end: 3rem; color: var(--sonic-bright, #1e90ff); font-size: 1.5rem; }
+.workflow-dialog p { margin-top: .65rem; line-height: 1.65; }
+.workflow-dialog .workflow-dialog-next { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid var(--bg-700); font-size: .875rem; font-weight: 600; }
+.workflow-dialog-close {
+  position: absolute;
+  inset-block-start: .5rem;
+  inset-inline-end: .5rem;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: .5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+@keyframes workflow-dialog-in { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes workflow-dialog-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.9); } }
+@media (prefers-reduced-motion: reduce) {
+  .workflow-dialog[open], .workflow-dialog[open].is-closing { animation: none; }
+}
