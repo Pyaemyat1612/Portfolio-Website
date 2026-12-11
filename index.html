@@ -234,7 +234,7 @@
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-optimization">Optimization</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-reporting">Reporting</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-profitability-analysis">Profitability Analysis</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Growth Evaluation<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-growth-evaluation">Growth Evaluation</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Review<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Scaling<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Reinvestment<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -261,7 +261,7 @@
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-optimization" tabindex="-1">Optimization</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-reporting" tabindex="-1">Reporting</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-profitability-analysis" tabindex="-1">Profitability Analysis</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Growth Evaluation<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-growth-evaluation" tabindex="-1">Growth Evaluation</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Review<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Scaling<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Reinvestment<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -523,7 +523,20 @@
             <button type="button" class="workflow-dialog-close" aria-label="Close Profitability Analysis" autofocus>×</button>
             <h2 id="workflow-profitability-analysis-title">20. Profitability Analysis</h2>
             <p id="workflow-profitability-analysis-desc">Evaluate revenue, expenses, and profit margins to improve financial performance.</p>
-            <p class="workflow-dialog-next">21. Growth Evaluation</p>
+            <div class="workflow-dialog-next">
+              <button type="button" class="workflow-dialog-next-button" data-workflow-next="workflow-growth-evaluation" aria-haspopup="dialog" aria-controls="workflow-growth-evaluation">
+                <span>21. Growth Evaluation</span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </dialog>
+
+        <dialog class="workflow-dialog" id="workflow-growth-evaluation" aria-labelledby="workflow-growth-evaluation-title" aria-describedby="workflow-growth-evaluation-desc">
+          <div class="workflow-dialog-content">
+            <button type="button" class="workflow-dialog-close" aria-label="Close Growth Evaluation" autofocus>×</button>
+            <h2 id="workflow-growth-evaluation-title">21. Growth Evaluation</h2>
+            <p id="workflow-growth-evaluation-desc">Assess business growth, customer acquisition, revenue, and market expansion.</p>
+            <p class="workflow-dialog-next">22. Review</p>
           </div>
         </dialog>
 
