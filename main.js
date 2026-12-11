@@ -293,7 +293,6 @@ function renderCertificates() {
       <details class="cert-summary">
         <summary class="cert-summary-toggle" aria-label="Diploma summary">
           <span class="cert-summary-preview" aria-hidden="true">${c.desc}</span>
-          <span class="cert-summary-close" aria-hidden="true">Show less</span>
           <span class="cert-summary-chevron" aria-hidden="true"></span>
         </summary>
         <p class="cert-desc">${c.desc}</p>
