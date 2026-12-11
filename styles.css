@@ -1632,12 +1632,11 @@ main > section.bg-alt:not(#hero) { background: rgba(10,19,38,.88); }
   border-radius: 1rem;
   background: var(--bg-900);
 }
-.workflow-title { color: var(--sonic-bright, #1e90ff); font-size: clamp(1.05rem, 2.5vw, 1.35rem); line-height: 1.2; }
+.workflow-title { color: var(--sonic-bright, #1e90ff); font-size: clamp(1.25rem, 3vw, 1.6rem); line-height: 1.2; text-align: center; }
 .workflow-window:focus-visible { outline: 2px solid var(--sonic-bright, #1e90ff); outline-offset: 2px; }
 .workflow-window { grid-column: 1 / -1; min-width: 0; overflow: clip; }
 .workflow-track { display: flex; width: max-content; animation: workflow-scroll 85s linear infinite; }
-.workflow-window:hover .workflow-track,
-.workflow-window:focus-visible .workflow-track { animation-play-state: paused; }
+.workflow-panel.is-tap-paused .workflow-track { animation-play-state: paused; }
 .workflow-list {
   display: flex;
   flex: none;
