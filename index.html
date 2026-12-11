@@ -215,7 +215,7 @@
             <div class="workflow-track">
               <ol class="workflow-list" role="list">
               <li><button class="workflow-read" type="button" data-workflow-research aria-haspopup="dialog" aria-controls="workflow-research">Research</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Objective Setting<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-objective">Objective Setting</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>KPI &amp; Target Setting<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Strategy<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Budgeting<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -242,7 +242,7 @@
               </ol>
               <ol class="workflow-list workflow-copy" aria-hidden="true">
               <li><button class="workflow-read" type="button" data-workflow-research aria-haspopup="dialog" aria-controls="workflow-research" tabindex="-1">Research</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
-              <li>Objective Setting<span class="workflow-arrow" aria-hidden="true">→</span></li>
+              <li><button class="workflow-read" type="button" aria-haspopup="dialog" aria-controls="workflow-objective" tabindex="-1">Objective Setting</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>KPI &amp; Target Setting<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Strategy<span class="workflow-arrow" aria-hidden="true">→</span></li>
               <li>Budgeting<span class="workflow-arrow" aria-hidden="true">→</span></li>
@@ -277,6 +277,15 @@
             <h2 id="workflow-research-title">Research</h2>
             <p id="workflow-research-desc">Conduct market, customer, competitor, and business research to identify insights and growth opportunities.</p>
             <p class="workflow-dialog-next">02. Objective Setting</p>
+          </div>
+        </dialog>
+
+        <dialog class="workflow-dialog" id="workflow-objective" aria-labelledby="workflow-objective-title" aria-describedby="workflow-objective-desc">
+          <div class="workflow-dialog-content">
+            <button type="button" class="workflow-dialog-close" aria-label="Close Objective Setting" autofocus>×</button>
+            <h2 id="workflow-objective-title">02. Objective Setting</h2>
+            <p id="workflow-objective-desc">Define clear business and marketing objectives aligned with organizational goals.</p>
+            <p class="workflow-dialog-next">03. KPI &amp; Target Setting</p>
           </div>
         </dialog>
 

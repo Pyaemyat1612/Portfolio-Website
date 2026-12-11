@@ -424,32 +424,37 @@ function initWorkflow() {
     resumeTimer = window.setTimeout(() => panel.classList.remove("is-tap-paused"), 2000);
   }
 
-  const research = document.getElementById("workflow-research");
-  if (research && typeof research.showModal === "function") {
-    function closeResearch() {
-      if (!research.open || research.classList.contains("is-closing")) return;
-      if (reducedMotion.matches) { research.close(); return; }
-      research.classList.add("is-closing");
-      window.setTimeout(() => research.close(), 160);
+  const dialogs = new Map();
+  for (const dialog of panel.parentElement.querySelectorAll(".workflow-dialog")) {
+    if (typeof dialog.showModal !== "function") continue;
+    dialogs.set(dialog.id, dialog);
+
+    function closeDialog() {
+      if (!dialog.open || dialog.classList.contains("is-closing")) return;
+      if (reducedMotion.matches) { dialog.close(); return; }
+      dialog.classList.add("is-closing");
+      window.setTimeout(() => dialog.close(), 160);
     }
 
-    panel.addEventListener("click", (event) => {
-      if (event.target.closest("[data-workflow-research]") && !research.open) research.showModal();
+    dialog.querySelector(".workflow-dialog-close").addEventListener("click", closeDialog);
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) closeDialog();
     });
-    research.querySelector(".workflow-dialog-close").addEventListener("click", closeResearch);
-    research.addEventListener("click", (event) => {
-      if (event.target === research) closeResearch();
-    });
-    research.addEventListener("cancel", (event) => {
+    dialog.addEventListener("cancel", (event) => {
       event.preventDefault();
-      closeResearch();
+      closeDialog();
     });
-    research.addEventListener("close", () => {
-      research.classList.remove("is-closing");
+    dialog.addEventListener("close", () => {
+      dialog.classList.remove("is-closing");
       steps?.focus({ preventScroll: true });
     });
   }
 
+  panel.addEventListener("click", (event) => {
+    const trigger = event.target.closest(".workflow-read[aria-controls]");
+    const dialog = dialogs.get(trigger?.getAttribute("aria-controls"));
+    if (dialog && !dialog.open) dialog.showModal();
+  });
   panel.addEventListener("click", pauseBriefly);
   steps?.addEventListener("keydown", (event) => {
     if (event.target !== steps || event.repeat || reducedMotion.matches || !["Enter", " "].includes(event.key)) return;
