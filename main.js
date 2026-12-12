@@ -508,3 +508,28 @@ document.addEventListener("DOMContentLoaded", () => {
   initWallpaper();
   initWorkflow();
 });
+
+/* Type the visual role once; assistive technology gets the complete role. */
+(function typeHeroRole() {
+  const role = document.querySelector("#hero [data-full-role]");
+  const visible = role?.querySelector(".hero-role-typed");
+  if (!visible || typeof window.requestAnimationFrame !== "function") return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reduced.matches) return;
+  const full = role.dataset.fullRole;
+  if (!full) return;
+  role.classList.add("is-typing");
+  visible.textContent = "";
+  const start = performance.now();
+  let lastCount = -1;
+  function type(now) {
+    const count = reduced.matches ? full.length : Math.min(full.length, Math.max(0, Math.floor((now - start - 285) / 42)));
+    if (count !== lastCount) {
+      visible.textContent = full.slice(0, count);
+      lastCount = count;
+    }
+    if (count < full.length) requestAnimationFrame(type);
+    else role.classList.remove("is-typing");
+  }
+  requestAnimationFrame(type);
+})();

@@ -1866,3 +1866,43 @@ i.text-primary, .badge-primary > i {
 @media (forced-colors: active) {
   #hero .hero-cta-group a.btn[href="#contact"] { border-color: ButtonText; }
 }
+
+/* Reserve the full role height so the CTA and portrait do not jump while typing. */
+#hero .hero-greeting {
+  margin: 0 0 .45rem;
+  color: var(--fg-300);
+  font-size: clamp(.875rem, 2vw, 1rem);
+  font-weight: 600;
+}
+#hero .hero-intro-role {
+  display: grid;
+  margin: .12rem 0 .85rem;
+  color: var(--sonic-bright, #1e90ff);
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 2.45vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+#hero .hero-intro-role::before {
+  content: attr(data-full-role);
+  visibility: hidden;
+  grid-area: 1 / 1;
+}
+#hero .hero-role-typed { grid-area: 1 / 1; }
+#hero .hero-role-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#hero .hero-intro-role.is-typing .hero-role-typed::after {
+  content: "";
+  display: inline-block;
+  height: .9em;
+  margin-inline-start: 2px;
+  border-inline-end: 2px solid currentColor;
+  vertical-align: -.06em;
+}
