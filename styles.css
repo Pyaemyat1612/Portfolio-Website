@@ -1763,3 +1763,23 @@ body::after {
 @media (forced-colors: active) {
   body::after { display: none; }
 }
+
+/* The sphere takes the same viewport-fit position as its CSS fallback. */
+body.orb-3d-ready::after { display: none; }
+.portfolio-orb-3d {
+  position: fixed;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 100vmin;
+  width: min(100vw, 100dvh);
+  height: auto;
+  aspect-ratio: 1;
+  display: block;
+  pointer-events: none;
+  opacity: .72;
+}
+@media (forced-colors: active) {
+  .portfolio-orb-3d { display: none; }
+}

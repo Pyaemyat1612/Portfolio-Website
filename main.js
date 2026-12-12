@@ -508,3 +508,136 @@ document.addEventListener("DOMContentLoaded", () => {
   initWallpaper();
   initWorkflow();
 });
+
+/* Render the supplied blue artwork on a rotating, shaded sphere. */
+(function startPortfolioOrb() {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const forced = window.matchMedia("(forced-colors: active)");
+  const canvas = document.createElement("canvas");
+  canvas.className = "portfolio-orb-3d";
+  canvas.setAttribute("aria-hidden", "true");
+  const gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false });
+  if (!gl) return;
+
+  const vertex = `
+    attribute vec2 point;
+    varying vec2 xy;
+    void main() { xy = point; gl_Position = vec4(point, 0.0, 1.0); }
+  `;
+  const fragment = `
+    precision mediump float;
+    uniform sampler2D artwork;
+    uniform float angle;
+    varying vec2 xy;
+    void main() {
+      vec2 p = xy / 0.967;
+      float r = length(p);
+      vec3 halo = vec3(0.03, 0.39, 1.0);
+      if (r > 1.005) {
+        gl_FragColor = vec4(halo, 0.28 * (1.0 - smoothstep(1.005, 1.034, r)));
+        return;
+      }
+      vec3 normal = vec3(p, sqrt(max(0.0, 1.0 - dot(p,p))));
+      vec3 axis = normalize(vec3(0.24, 1.0, 0.12));
+      float c = cos(angle), s = sin(angle);
+      vec3 turned = normal*c + cross(axis, normal)*s + axis*dot(axis,normal)*(1.0-c);
+      // Reflect the circular artwork over both hemispheres without a texture seam.
+      vec2 uv = vec2(0.5) + 0.485 * vec2(turned.x, -turned.y);
+      vec3 ink = texture2D(artwork, uv).rgb;
+      vec3 light = normalize(vec3(-0.64, 0.50, 0.90));
+      float diffuse = max(0.0, dot(normal, light));
+      float specular = pow(max(0.0, dot(normal, normalize(light + vec3(0.0,0.0,1.0)))), 26.0);
+      float rim = pow(1.0 - normal.z, 4.0);
+      vec3 color = ink * (0.32 + 0.88 * diffuse) + halo * (0.17 * specular + 0.56 * rim);
+      gl_FragColor = vec4(color, 1.0 - smoothstep(0.997, 1.005, r) * 0.72);
+    }
+  `;
+  function compile(type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error("Orb shader unavailable");
+    return shader;
+  }
+  let frame = 0, last = -Infinity, origin = 0, active = false;
+  function stop() { cancelAnimationFrame(frame); frame = 0; }
+  canvas.addEventListener("webglcontextlost", event => {
+    event.preventDefault();
+    active = false;
+    stop();
+    canvas.remove();
+    document.body.classList.remove("orb-3d-ready");
+  }, { once: true });
+
+  try {
+    const pg = gl.createProgram();
+    const vs = compile(gl.VERTEX_SHADER, vertex), fs = compile(gl.FRAGMENT_SHADER, fragment);
+    gl.attachShader(pg, vs); gl.attachShader(pg, fs); gl.linkProgram(pg);
+    if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) return;
+    gl.useProgram(pg);
+    gl.deleteShader(vs); gl.deleteShader(fs);
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    const point = gl.getAttribLocation(pg, "point");
+    gl.enableVertexAttribArray(point);
+    gl.vertexAttribPointer(point, 2, gl.FLOAT, false, 0, 0);
+    const rotation = gl.getUniformLocation(pg, "angle");
+    const texture = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.uniform1i(gl.getUniformLocation(pg, "artwork"), 0);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+    function draw(time) {
+      const size = Math.max(1, Math.min(640, Math.round(canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 1.5))));
+      if (canvas.width !== size || canvas.height !== size) {
+        canvas.width = size; canvas.height = size; gl.viewport(0, 0, size, size);
+      }
+      const phase = reduce.matches ? 0 : ((time - origin) % 24000) / 24000;
+      gl.uniform1f(rotation, phase * Math.PI * 2);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    function tick(time) {
+      frame = 0;
+      if (!active || reduce.matches || forced.matches || document.hidden) return;
+      if (time - last >= 32) { draw(time); last = time; }
+      frame = requestAnimationFrame(tick);
+    }
+    function refresh() {
+      stop();
+      if (!active || forced.matches || document.hidden) return;
+      draw(performance.now());
+      if (!reduce.matches) frame = requestAnimationFrame(tick);
+    }
+    const image = new Image();
+    image.onload = () => {
+      if (gl.isContextLost()) return;
+      try {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+        if (gl.getError() !== gl.NO_ERROR) return;
+        document.body.append(canvas);
+        origin = performance.now();
+        active = true;
+        document.body.classList.add("orb-3d-ready");
+        refresh();
+        window.addEventListener("resize", refresh, { passive: true });
+        document.addEventListener("visibilitychange", refresh);
+        reduce.addEventListener("change", refresh);
+        forced.addEventListener("change", refresh);
+      } catch {
+        active = false;
+        stop();
+        canvas.remove();
+        document.body.classList.remove("orb-3d-ready");
+      }
+    };
+    const style = document.querySelector('link[rel="stylesheet"][href$="styles.css"]');
+    image.src = new URL("sonic-orb.webp", style ? style.href : document.baseURI).href;
+  } catch {
+    // Keep the original CSS orb whenever the 3D renderer is unavailable.
+  }
+})();
