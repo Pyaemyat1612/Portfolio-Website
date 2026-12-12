@@ -1810,3 +1810,51 @@ body::before {
 @media (forced-colors: active) {
   body::before { display: none; }
 }
+
+/* Keep card faces transparent; paint a moving highlight on the frame only. */
+@property --portfolio-card-neon-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+:is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item) {
+  position: relative;
+  background: transparent;
+}
+@keyframes portfolio-card-neon-lap {
+  to { --portfolio-card-neon-angle: 360deg; }
+}
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item)::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: conic-gradient(from var(--portfolio-card-neon-angle, 0deg),
+      rgba(30,144,255,.20) 0deg,
+      rgba(30,144,255,.20) 285deg,
+      rgba(30,144,255,.66) 323deg,
+      #1e90ff 343deg,
+      #9be1ff 351deg,
+      rgba(30,144,255,.20) 360deg);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: portfolio-card-neon-lap 8.5s linear infinite;
+  }
+  :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item):nth-child(even)::after { animation-delay: -2.8s; }
+  :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item):nth-child(3n)::after { animation-delay: -5.6s; }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item)::after {
+      animation: none;
+      background: rgba(30,144,255,.46);
+    }
+  }
+  @media (forced-colors: active) {
+    :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item)::after { display: none; }
+  }
+}
