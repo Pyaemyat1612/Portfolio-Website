@@ -2069,13 +2069,6 @@ i.text-primary, .badge-primary > i {
 
 /* Hard Skills overview: numbered, transparent cards with a compact two-column mobile grid. */
 #skills .hard-overview { padding: 0; margin: 0 0 1.5rem; }
-#skills #hard-overview-heading {
-  margin: 0 0 .4rem;
-  color: var(--fg-100);
-  font-size: clamp(1.4rem, 4vw, 2rem);
-  line-height: 1.2;
-}
-#skills .hard-overview-intro { margin: 0 0 1rem; color: var(--fg-300); }
 #skills .hard-overview-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
