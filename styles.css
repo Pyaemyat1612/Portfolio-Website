@@ -2211,3 +2211,27 @@ i.text-primary, .badge-primary > i {
   #skills .hard-overview-dialog-list li { border-color: CanvasText; }
   #skills .hard-overview-dialog-list li::before { background: CanvasText; }
 }
+
+/* Scroll the list, not the dialog frame or its neon border. */
+#skills .hard-overview-dialog[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+#skills .hard-overview-dialog .workflow-dialog-content {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  overflow: hidden;
+}
+#skills .hard-overview-dialog h2 { flex-shrink: 0; }
+#skills .hard-overview-dialog-list {
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+#skills .hard-overview-dialog-list:focus-visible {
+  outline: 2px solid var(--sonic-bright);
+  outline-offset: -2px;
+  border-radius: .75rem;
+}
