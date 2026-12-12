@@ -1989,3 +1989,73 @@ i.text-primary, .badge-primary > i {
     padding-inline: .65rem;
   }
 }
+
+/* Keep the main portrait centered, with a preview of each neighboring photo. */
+#hero .hero-gallery {
+  position: relative;
+  width: min(100%, 29rem);
+  min-width: 0;
+}
+#hero .hero-gallery-viewport {
+  --hero-photo-size: min(calc(100% - 2.5rem), 26rem);
+  --hero-photo-gap: .45rem;
+  display: flex;
+  gap: var(--hero-photo-gap);
+  width: 100%;
+  padding-block: 3px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+#hero .hero-gallery-viewport::-webkit-scrollbar { display: none; }
+#hero .hero-gallery-viewport::before,
+#hero .hero-gallery-viewport::after {
+  content: "";
+  flex: 0 0 max(0px, calc((100% - var(--hero-photo-size)) / 2 - var(--hero-photo-gap)));
+}
+#hero .hero-gallery-viewport.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+#hero .hero-gallery-slide {
+  flex: 0 0 var(--hero-photo-size);
+  width: var(--hero-photo-size);
+  min-width: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  background: var(--bg-950);
+  box-shadow: none;
+}
+#hero .hero-gallery-original { scroll-initial-target: nearest; }
+#hero .hero-gallery-side > img { object-fit: contain; object-position: center; }
+#hero .hero-gallery-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .6rem;
+  margin-top: .55rem;
+}
+#hero .hero-gallery-controls[hidden] { display: none; }
+#hero .hero-gallery-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--bg-600);
+  border-radius: .7rem;
+  background: transparent;
+  color: var(--fg-100);
+  font-size: 1.55rem;
+  line-height: 1;
+}
+#hero .hero-gallery-controls button:disabled { opacity: .4; cursor: default; }
+#hero .hero-gallery-controls button:not(:disabled):hover { border-color: var(--sonic-bright); }
+#hero .hero-gallery-status { color: var(--fg-300); font-size: .875rem; font-variant-numeric: tabular-nums; }
+#hero .hero-gallery-viewport:focus-visible,
+#hero .hero-gallery-controls button:focus-visible { outline: 2px solid #9be1ff; outline-offset: 2px; }
+@media (max-width: 699px) {
+  #hero .hero-gallery { width: min(100%, 23.5rem); }
+  #hero .hero-gallery-viewport { --hero-photo-size: min(calc(100% - 2.5rem), 21rem); }
+}
+@media (pointer: fine) { #hero .hero-gallery-viewport { cursor: grab; } }

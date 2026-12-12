@@ -563,3 +563,83 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("visibilitychange", sync);
   if (!preference.matches && !document.hidden) restart = setTimeout(play, 240);
 })();
+
+/* Native touch scrolling; mouse, keyboard, and buttons share the same snap positions. */
+(function initHeroGallery() {
+  const gallery = document.querySelector("#hero .hero-gallery");
+  if (!gallery) return;
+  const viewport = gallery.querySelector(".hero-gallery-viewport");
+  const slides = Array.from(gallery.querySelectorAll(".hero-gallery-slide"));
+  const controls = gallery.querySelector(".hero-gallery-controls");
+  const prev = gallery.querySelector("[data-gallery-prev]");
+  const next = gallery.querySelector("[data-gallery-next]");
+  const status = gallery.querySelector(".hero-gallery-status");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let active = 1, settle = 0, drag = null;
+
+  function target(index) {
+    const frame = slides[index].getBoundingClientRect();
+    const window = viewport.getBoundingClientRect();
+    return viewport.scrollLeft + frame.left - window.left + (frame.width - viewport.clientWidth) / 2;
+  }
+  function nearest() {
+    return slides.reduce((closest, _, index) =>
+      Math.abs(target(index) - viewport.scrollLeft) < Math.abs(target(closest) - viewport.scrollLeft)
+        ? index : closest, 0);
+  }
+  function update(index) {
+    active = index;
+    prev.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+    const value = (index + 1) + " / " + slides.length;
+    if (status.textContent !== value) status.textContent = value;
+  }
+  function go(index, animate = true) {
+    const clamped = Math.max(0, Math.min(slides.length - 1, index));
+    update(clamped);
+    viewport.scrollTo({ left: target(clamped), behavior: animate && !reduced.matches ? "smooth" : "auto" });
+  }
+  controls.hidden = false;
+  go(1, false);
+  prev.addEventListener("click", () => go(active - 1));
+  next.addEventListener("click", () => go(active + 1));
+  viewport.addEventListener("keydown", event => {
+    const index = { ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: slides.length - 1 }[event.key];
+    if (typeof index !== "number") return;
+    event.preventDefault();
+    go(index);
+  });
+  viewport.addEventListener("scroll", () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => { if (!drag) update(nearest()); }, 100);
+  }, { passive: true });
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => { if (!drag) go(active, false); }).observe(viewport);
+  } else {
+    window.addEventListener("resize", () => go(active, false), { passive: true });
+  }
+
+  viewport.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    viewport.setPointerCapture(event.pointerId);
+    drag = { id: event.pointerId, start: event.clientX, left: viewport.scrollLeft, index: nearest() };
+    viewport.classList.add("is-dragging");
+  });
+  viewport.addEventListener("pointermove", event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    viewport.scrollLeft = drag.left + drag.start - event.clientX;
+  });
+  function release(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    const delta = event.clientX - drag.start;
+    const index = event.type === "pointerup" && Math.abs(delta) >= 32
+      ? drag.index + (delta > 0 ? -1 : 1) : nearest();
+    drag = null;
+    viewport.classList.remove("is-dragging");
+    if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
+    go(index);
+  }
+  viewport.addEventListener("pointerup", release);
+  viewport.addEventListener("pointercancel", release);
+  viewport.addEventListener("lostpointercapture", release);
+})();

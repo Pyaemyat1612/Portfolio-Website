@@ -9,7 +9,7 @@
   <meta property="og:description" content="Portfolio of Pyae Phone Myat, a results-driven full stack marketer." />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=hero-brand-quote-v2" />
+  <link rel="stylesheet" href="styles.css?v=hero-gallery-v1" />
 </head>
 <body>
   <div class="wallpaper" aria-hidden="true">
@@ -175,9 +175,24 @@
 
           <div class="hero-portrait-wrap animate-fade-in delay-300">
             <div class="portrait-glow"></div>
-            <div class="portrait-frame">
-              <img src="./hero-portrait.webp" alt="Pyae Phone Myat" width="1199" height="1312" fetchpriority="high" />
-            </div>
+            <section class="hero-gallery" aria-label="Hero photo gallery">
+              <div class="hero-gallery-viewport" tabindex="0" aria-label="Swipe or use the arrow keys to browse three portraits">
+                <figure class="portrait-frame hero-gallery-slide hero-gallery-side">
+                  <img src="./hero-portrait-left.webp" alt="Evening portrait in a black jacket and burgundy shirt" width="900" height="1200" draggable="false" decoding="async" />
+                </figure>
+                <figure class="portrait-frame hero-gallery-slide hero-gallery-original">
+                  <img src="./hero-portrait.webp" alt="Pyae Phone Myat" width="1199" height="1312" fetchpriority="high" draggable="false" />
+                </figure>
+                <figure class="portrait-frame hero-gallery-slide hero-gallery-side">
+                  <img src="./hero-portrait-right.webp" alt="Evening portrait in a white sweater and sunglasses" width="900" height="1200" draggable="false" decoding="async" />
+                </figure>
+              </div>
+              <div class="hero-gallery-controls" hidden>
+                <button type="button" data-gallery-prev aria-label="Previous photo">‹</button>
+                <span class="hero-gallery-status" role="status" aria-live="polite">2 / 3</span>
+                <button type="button" data-gallery-next aria-label="Next photo">›</button>
+              </div>
+            </section>
           </div>
         </div>
         <div class="hero-footer">
@@ -787,6 +802,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=hero-intro-v2"></script>
+  <script src="main.js?v=hero-gallery-v1"></script>
 </body>
 </html>
