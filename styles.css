@@ -1748,8 +1748,9 @@ body::after {
   width: min(100vw, 100dvh);
   aspect-ratio: 1;
   pointer-events: none;
-  background: url("./sonic-orb.webp") center / contain no-repeat;
-  mask-image: radial-gradient(circle closest-side at center, #000 96%, transparent 116%);
+  background: radial-gradient(circle closest-side at center,
+    #080808 0%, #000 91.9%, rgba(30,144,255,.78) 92.2%,
+    rgba(30,144,255,.28) 94%, rgba(30,144,255,.10) 97%, transparent 100%);
   opacity: .72;
   animation: portfolio-orb-spin 24s linear infinite;
 }

@@ -530,34 +530,30 @@ document.addEventListener("DOMContentLoaded", () => {
     uniform float angle;
     varying vec2 xy;
     void main() {
-      vec2 p = xy / 0.955;
+      vec2 p = xy / 0.92;
       float r = length(p);
-      float side = dot(p / max(r, 0.001), normalize(vec2(-0.64, 0.50)));
-      float lightArc = 0.24 + 0.76 * smoothstep(-0.46, 0.98, side);
-      vec3 halo = mix(vec3(0.04, 0.24, 0.93), vec3(0.07, 0.59, 1.0), lightArc);
-      if (r > 1.005) {
-        float distanceFromEdge = r - 1.005;
-        float spill = (0.10 * exp(-36.0 * distanceFromEdge) +
-                       0.22 * exp(-125.0 * distanceFromEdge)) * lightArc;
-        gl_FragColor = vec4(halo, spill * (1.0 - smoothstep(1.027, 1.046, r)));
+      const vec3 blue = vec3(0.118, 0.565, 1.0);
+      float side = dot(p / max(r, 0.001), normalize(vec2(-0.52, 0.85)));
+      float lightArc = 0.40 + 0.60 * smoothstep(-0.90, 0.98, side);
+      float d = max(0.0, r - 1.0);
+      // Blue emission sits behind the opaque black silhouette, not on its surface.
+      float bloom = (0.27 * exp(-d * 27.0) + 0.63 * exp(-d * 105.0)) * lightArc;
+      bloom *= 1.0 - smoothstep(1.05, 1.086, r);
+      if (r > 1.003) {
+        gl_FragColor = vec4(blue, bloom);
         return;
       }
       vec3 normal = vec3(p, sqrt(max(0.0, 1.0 - dot(p,p))));
       vec3 axis = normalize(vec3(0.24, 1.0, 0.12));
       float c = cos(angle), s = sin(angle);
       vec3 turned = normal*c + cross(axis, normal)*s + axis*dot(axis,normal)*(1.0-c);
-      // Reflect the circular artwork over both hemispheres without a texture seam.
       vec2 uv = vec2(0.5) + 0.485 * vec2(turned.x, -turned.y);
       vec3 ink = texture2D(artwork, uv).rgb;
-      vec3 light = normalize(vec3(-0.64, 0.50, 0.90));
-      float diffuse = max(0.0, dot(normal, light));
-      float specular = pow(max(0.0, dot(normal, normalize(light + vec3(0.0,0.0,1.0)))), 26.0);
-      float fresnel = pow(1.0 - normal.z, 2.8);
-      float rim = fresnel * (0.16 + 0.65 * lightArc);
-      float reflection = pow(max(0.0, dot(normal, light)), 4.0) * 0.12;
-      vec3 color = ink * (0.30 + 0.80 * diffuse) + halo * (0.20 * specular + reflection + rim);
-      float edgeAlpha = mix(1.0, 0.32 * lightArc, smoothstep(0.994, 1.005, r));
-      gl_FragColor = vec4(color, edgeAlpha);
+      float detail = dot(ink, vec3(0.2126, 0.7152, 0.0722));
+      float shade = (0.006 + detail * 0.078) * normal.z;
+      vec3 surface = vec3(shade);
+      float edge = smoothstep(0.997, 1.003, r);
+      gl_FragColor = vec4(mix(surface, blue, edge), mix(1.0, bloom, edge));
     }
   `;
   function compile(type, source) {
