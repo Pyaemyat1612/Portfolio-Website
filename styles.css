@@ -2170,7 +2170,17 @@ i.text-primary, .badge-primary > i {
   z-index: 3;
   border-radius: inherit;
 }
-#skills .hard-overview-card:focus-within { outline: 2px solid #9be1ff; outline-offset: 3px; }
+/* Indicate keyboard focus on the title, not with another card border. */
+#skills .hard-overview-open:focus-visible {
+  outline: none;
+  color: #9be1ff;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .18em;
+}
+@media (forced-colors: active) {
+  #skills .hard-overview-open:focus-visible { color: Highlight; }
+}
 @media (hover: hover) {
   #skills .hard-overview-open:hover { text-decoration: underline; text-underline-offset: .18em; }
 }
