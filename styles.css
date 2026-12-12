@@ -744,13 +744,13 @@ section { padding: 5rem 0; }
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem;
-  background: rgba(10,19,38,.6);
+  background: transparent;
   border: 1px solid var(--bg-800);
   border-radius: 0.875rem;
   transition: background 0.2s, border-color 0.2s;
 }
 
-.hard-skill-item:hover { background: var(--bg-800); border-color: rgba(37,99,235,.3); }
+.hard-skill-item:hover { border-color: rgba(37,99,235,.3); }
 .hard-skill-item:hover .skill-dot { background: var(--accent-400); }
 .hard-skill-item:hover span { color: var(--fg-100); }
 
@@ -777,13 +777,13 @@ section { padding: 5rem 0; }
   align-items: center;
   text-align: center;
   padding: 1rem;
-  background: rgba(10,19,38,.6);
+  background: transparent;
   border: 1px solid var(--bg-800);
   border-radius: 0.875rem;
   transition: background 0.2s, border-color 0.2s;
 }
 
-.soft-skill-item:hover { background: var(--bg-800); border-color: rgba(20,184,166,.3); }
+.soft-skill-item:hover { border-color: rgba(20,184,166,.3); }
 .soft-skill-item:hover .soft-skill-icon { background: rgba(20, 176, 184, 0.2); }
 .soft-skill-item:hover span { color: var(--fg-100); }
 
