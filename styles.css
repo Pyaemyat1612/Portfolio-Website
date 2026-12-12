@@ -1767,7 +1767,7 @@ body::before {
   inherits: false;
   initial-value: 0deg;
 }
-:is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item) {
+:is(.stats-grid, .workflow-panel, .skills-card, .hard-overview-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item) {
   position: relative;
   background: transparent;
 }
@@ -1775,7 +1775,7 @@ body::before {
   to { --portfolio-card-neon-angle: 360deg; }
 }
 @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
-  :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
+  :is(.stats-grid, .workflow-panel, .skills-card, .hard-overview-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
   #contact .contact-portrait::after,
   #hero .hero-intro-role::after,
@@ -1800,10 +1800,10 @@ body::before {
     mask-composite: exclude;
     animation: portfolio-card-neon-lap 8.5s linear infinite;
   }
-  :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item):nth-child(even)::after { animation-delay: -2.8s; }
-  :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item):nth-child(3n)::after { animation-delay: -5.6s; }
+  :is(.stats-grid, .workflow-panel, .skills-card, .hard-overview-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item):nth-child(even)::after { animation-delay: -2.8s; }
+  :is(.stats-grid, .workflow-panel, .skills-card, .hard-overview-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item):nth-child(3n)::after { animation-delay: -5.6s; }
   @media (prefers-reduced-motion: reduce) {
-    :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
+    :is(.stats-grid, .workflow-panel, .skills-card, .hard-overview-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
   #contact .contact-portrait::after,
   #hero .hero-intro-role::after,
@@ -1813,7 +1813,7 @@ body::before {
     }
   }
   @media (forced-colors: active) {
-    :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
+    :is(.stats-grid, .workflow-panel, .skills-card, .hard-overview-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
   #contact .contact-portrait::after,
   #hero .hero-intro-role::after,
