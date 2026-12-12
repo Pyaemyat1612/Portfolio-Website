@@ -1777,7 +1777,8 @@ body::before {
 @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
   :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
-  #contact .contact-portrait::after {
+  #contact .contact-portrait::after,
+  #hero .hero-cta-group .btn-primary.uses-project-neon::after {
     content: "";
     position: absolute;
     z-index: 2;
@@ -1803,7 +1804,8 @@ body::before {
   @media (prefers-reduced-motion: reduce) {
     :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
-  #contact .contact-portrait::after {
+  #contact .contact-portrait::after,
+  #hero .hero-cta-group .btn-primary.uses-project-neon::after {
       animation: none;
       background: rgba(30,144,255,.46);
     }
@@ -1811,7 +1813,8 @@ body::before {
   @media (forced-colors: active) {
     :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
-  #contact .contact-portrait::after { display: none; }
+  #contact .contact-portrait::after,
+  #hero .hero-cta-group .btn-primary.uses-project-neon::after { display: none; }
   }
 }
 
@@ -1896,3 +1899,7 @@ i.text-primary, .badge-primary > i {
   #hero .contact-cta-neon { display: none; }
   #hero .hero-cta-group a.btn[href="#contact"] { border-color: ButtonText; }
 }
+
+/* Use the exact project-card edge wherever animated custom properties are supported.
+   Keep the single SVG stroke as a fallback, never draw both borders together. */
+#hero .hero-cta-group .uses-project-neon .contact-cta-neon { display: none; }
