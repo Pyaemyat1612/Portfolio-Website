@@ -1846,3 +1846,18 @@ i.text-primary, .badge-primary > i {
   outline: 2px solid #9be1ff;
   outline-offset: 3px;
 }
+
+/* Keep the mobile Scroll link below the portrait, not on top of its frame. */
+@media (max-width: 699px) {
+  #hero {
+    flex-direction: column;
+    padding-block-end: 1rem;
+  }
+  #hero .hero-content { width: 100%; }
+  #hero .scroll-indicator {
+    position: static;
+    transform: none;
+    margin-block-start: 1rem;
+    flex: none;
+  }
+}
