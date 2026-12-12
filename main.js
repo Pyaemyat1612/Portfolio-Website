@@ -643,3 +643,38 @@ document.addEventListener("DOMContentLoaded", () => {
   viewport.addEventListener("pointercancel", release);
   viewport.addEventListener("lostpointercapture", release);
 })();
+
+/* Reuse the Workflow zoom treatment for the individual Hard Skills details. */
+(() => {
+  const skills = document.querySelector(".hard-overview");
+  if (!skills) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const trigger of skills.querySelectorAll(".hard-overview-open[aria-controls]")) {
+    const dialog = document.getElementById(trigger.getAttribute("aria-controls"));
+    if (!dialog || typeof dialog.showModal !== "function") continue;
+
+    function closeDialog() {
+      if (!dialog.open || dialog.classList.contains("is-closing")) return;
+      if (reduceMotion.matches) { dialog.close(); return; }
+      dialog.classList.add("is-closing");
+      window.setTimeout(() => dialog.close(), 160);
+    }
+
+    trigger.addEventListener("click", () => {
+      if (!dialog.open) dialog.showModal();
+    });
+    dialog.querySelector(".workflow-dialog-close").addEventListener("click", closeDialog);
+    dialog.addEventListener("cancel", event => {
+      event.preventDefault();
+      closeDialog();
+    });
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) closeDialog();
+    });
+    dialog.addEventListener("close", () => {
+      dialog.classList.remove("is-closing");
+      trigger.focus({ preventScroll: true });
+    });
+  }
+})();

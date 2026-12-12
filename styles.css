@@ -2150,3 +2150,41 @@ i.text-primary, .badge-primary > i {
 @media (forced-colors: active) {
   #skills .hard-overview { border-color: CanvasText; }
 }
+
+/* The title is a native button; its hit area covers the card. */
+#skills .hard-overview-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+#skills .hard-overview-open::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+}
+#skills .hard-overview-card:focus-within { outline: 2px solid #9be1ff; outline-offset: 3px; }
+@media (hover: hover) {
+  #skills .hard-overview-open:hover { text-decoration: underline; text-underline-offset: .18em; }
+}
+#skills .hard-overview-dialog { overscroll-behavior: contain; }
+#skills .hard-overview-dialog h2 {
+  color: var(--fg-100);
+  font-size: clamp(1.2rem, 4vw, 1.55rem);
+  line-height: 1.25;
+}
+#skills .hard-overview-dialog-list {
+  list-style: disc;
+  margin: .9rem 0 0;
+  padding-inline-start: 1.25rem;
+  color: var(--fg-100);
+  line-height: 1.45;
+}
+#skills .hard-overview-dialog-list li + li { margin-top: .38rem; }
