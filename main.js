@@ -509,27 +509,57 @@ document.addEventListener("DOMContentLoaded", () => {
   initWorkflow();
 });
 
-/* Type the visual role once; assistive technology gets the complete role. */
+/* Repeat the visual typing after a two-second hold. The accessible copy stays complete. */
 (function typeHeroRole() {
   const role = document.querySelector("#hero [data-full-role]");
   const visible = role?.querySelector(".hero-role-typed");
   if (!visible || typeof window.requestAnimationFrame !== "function") return;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (reduced.matches) return;
+  const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const full = role.dataset.fullRole;
   if (!full) return;
-  role.classList.add("is-typing");
-  visible.textContent = "";
-  const start = performance.now();
-  let lastCount = -1;
-  function type(now) {
-    const count = reduced.matches ? full.length : Math.min(full.length, Math.max(0, Math.floor((now - start - 285) / 42)));
-    if (count !== lastCount) {
-      visible.textContent = full.slice(0, count);
-      lastCount = count;
-    }
-    if (count < full.length) requestAnimationFrame(type);
-    else role.classList.remove("is-typing");
+
+  let frame = 0, restart = 0;
+  function clear() {
+    cancelAnimationFrame(frame);
+    clearTimeout(restart);
+    frame = 0;
+    restart = 0;
   }
-  requestAnimationFrame(type);
+  function showFull() {
+    visible.textContent = full;
+    role.classList.remove("is-typing");
+  }
+  function play() {
+    clear();
+    if (preference.matches || document.hidden) { showFull(); return; }
+    const started = performance.now();
+    let lastCount = 1;
+    visible.textContent = full.slice(0, 1);
+    role.classList.add("is-typing");
+
+    function draw(now) {
+      if (preference.matches || document.hidden) { showFull(); return; }
+      const count = Math.min(full.length, 1 + Math.floor(Math.max(0, now - started) / 42));
+      if (count !== lastCount) {
+        visible.textContent = full.slice(0, count);
+        lastCount = count;
+      }
+      if (count < full.length) frame = requestAnimationFrame(draw);
+      else {
+        frame = 0;
+        role.classList.remove("is-typing");
+        restart = setTimeout(play, 2000);
+      }
+    }
+    frame = requestAnimationFrame(draw);
+  }
+  function sync() {
+    clear();
+    showFull();
+    if (!preference.matches && !document.hidden) restart = setTimeout(play, 2000);
+  }
+  if (typeof preference.addEventListener === "function") preference.addEventListener("change", sync);
+  else if (typeof preference.addListener === "function") preference.addListener(sync);
+  document.addEventListener("visibilitychange", sync);
+  if (!preference.matches && !document.hidden) restart = setTimeout(play, 240);
 })();

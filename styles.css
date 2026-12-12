@@ -1777,7 +1777,8 @@ body::before {
 @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
   :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
-  #contact .contact-portrait::after {
+  #contact .contact-portrait::after,
+  #hero .hero-intro-role::after {
     content: "";
     position: absolute;
     z-index: 2;
@@ -1803,7 +1804,8 @@ body::before {
   @media (prefers-reduced-motion: reduce) {
     :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
-  #contact .contact-portrait::after {
+  #contact .contact-portrait::after,
+  #hero .hero-intro-role::after {
       animation: none;
       background: rgba(30,144,255,.46);
     }
@@ -1811,7 +1813,8 @@ body::before {
   @media (forced-colors: active) {
     :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
-  #contact .contact-portrait::after { display: none; }
+  #contact .contact-portrait::after,
+  #hero .hero-intro-role::after { display: none; }
   }
 }
 
@@ -1875,7 +1878,12 @@ i.text-primary, .badge-primary > i {
   font-weight: 600;
 }
 #hero .hero-intro-role {
+  position: relative;
   display: grid;
+  background: transparent;
+  border: 1px solid var(--bg-800);
+  border-radius: .875rem;
+  padding: .65rem .85rem;
   margin: .12rem 0 .85rem;
   color: var(--sonic-bright, #1e90ff);
   font-family: var(--font-heading);
