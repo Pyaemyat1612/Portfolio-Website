@@ -2147,3 +2147,14 @@ main > section#skills.bg-alt { background: transparent; }
 @media (forced-colors: active) {
   #skills .hard-overview-card, #skills .hard-overview-details summary { border-color: CanvasText; }
 }
+
+/* Enclose Hard Skills like the neighboring panel, without the animated border. */
+#skills .hard-overview {
+  padding: clamp(.9rem, 2.8vw, 1.75rem);
+  border: 2px solid rgba(67, 133, 196, .38);
+  border-radius: 1.25rem;
+  background: transparent;
+}
+@media (forced-colors: active) {
+  #skills .hard-overview { border-color: CanvasText; }
+}
