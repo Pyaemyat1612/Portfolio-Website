@@ -1778,7 +1778,8 @@ body::before {
   :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
   #contact .contact-portrait::after,
-  #hero .hero-intro-role::after {
+  #hero .hero-intro-role::after,
+  #hero .brand-quote-card::after {
     content: "";
     position: absolute;
     z-index: 2;
@@ -1805,7 +1806,8 @@ body::before {
     :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
   #contact .contact-portrait::after,
-  #hero .hero-intro-role::after {
+  #hero .hero-intro-role::after,
+  #hero .brand-quote-card::after {
       animation: none;
       background: rgba(30,144,255,.46);
     }
@@ -1814,7 +1816,8 @@ body::before {
     :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
   #contact .contact-portrait::after,
-  #hero .hero-intro-role::after { display: none; }
+  #hero .hero-intro-role::after,
+  #hero .brand-quote-card::after { display: none; }
   }
 }
 
@@ -1915,4 +1918,75 @@ i.text-primary, .badge-primary > i {
   margin-inline-start: 2px;
   border-inline-end: 2px solid currentColor;
   vertical-align: -.06em;
+}
+
+/* A continuous, same-color quote strip in the Hero footer. */
+#hero { padding-block-end: clamp(1rem, 3vw, 2.5rem); }
+#hero .hero-footer {
+  display: grid;
+  justify-items: center;
+  gap: .25rem;
+  margin-block-start: clamp(1.15rem, 3vw, 2rem);
+}
+#hero .brand-quote-card {
+  position: relative;
+  width: min(100%, 36rem);
+  overflow: hidden;
+  border: 1px solid var(--bg-800);
+  border-radius: .875rem;
+  background: transparent;
+  color: var(--sonic-bright, #1e90ff);
+  font-family: var(--font-heading);
+  font-size: clamp(.9rem, 2.15vw, 1rem);
+  font-weight: 700;
+  line-height: 1.4;
+  padding-block: .72rem;
+}
+#hero .brand-quote-static {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#hero .brand-quote-track {
+  display: flex;
+  width: max-content;
+  animation: hero-brand-quote-slide 15s linear infinite;
+}
+#hero .brand-quote-copy {
+  flex: none;
+  min-width: 36rem;
+  padding-inline: 1.3rem;
+  text-align: center;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  #hero .brand-quote-card:hover .brand-quote-track { animation-play-state: paused; }
+}
+@keyframes hero-brand-quote-slide {
+  to { transform: translateX(-50%); }
+}
+#hero .hero-about-link {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--fg-400);
+  font-size: 1.25rem;
+}
+#hero .hero-about-link:focus-visible { outline: 2px solid #9be1ff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  #hero .brand-quote-track { display: none; animation: none; }
+  #hero .brand-quote-static {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    text-align: center;
+    padding-inline: .65rem;
+  }
 }
