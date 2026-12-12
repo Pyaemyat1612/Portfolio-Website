@@ -1790,3 +1790,23 @@ body.orb-3d-ready::after { display: none; }
   body.orb-3d-ready::after { display: block; }
   .portfolio-orb-3d { display: none; }
 }
+
+/* Soft neon spill beyond the black orb, with a clear center behind the globe. */
+body::before {
+  --orb-radius: 46vmin;
+  --orb-radius: min(46vw, 46dvh);
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle at center,
+    transparent 0 calc(var(--orb-radius) - 1px),
+    rgba(30,144,255,.34) calc(var(--orb-radius) + 5px),
+    rgba(0,102,204,.22) calc(var(--orb-radius) + clamp(18px,5vmin,44px)),
+    rgba(0,68,157,.10) calc(var(--orb-radius) + clamp(45px,12vmin,100px)),
+    transparent calc(var(--orb-radius) + clamp(86px,25vmin,220px)));
+}
+@media (forced-colors: active) {
+  body::before { display: none; }
+}
