@@ -1777,8 +1777,7 @@ body::before {
 @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
   :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
-  #contact .contact-portrait::after,
-  #hero .hero-cta-group a.btn[href="#contact"]::after {
+  #contact .contact-portrait::after {
     content: "";
     position: absolute;
     z-index: 2;
@@ -1804,8 +1803,7 @@ body::before {
   @media (prefers-reduced-motion: reduce) {
     :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
-  #contact .contact-portrait::after,
-  #hero .hero-cta-group a.btn[href="#contact"]::after {
+  #contact .contact-portrait::after {
       animation: none;
       background: rgba(30,144,255,.46);
     }
@@ -1813,8 +1811,7 @@ body::before {
   @media (forced-colors: active) {
     :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
-  #contact .contact-portrait::after,
-  #hero .hero-cta-group a.btn[href="#contact"]::after { display: none; }
+  #contact .contact-portrait::after { display: none; }
   }
 }
 
@@ -1865,4 +1862,39 @@ i.text-primary, .badge-primary > i {
 /* Two-column Hero still needs room for the absolute Scroll indicator. */
 @media (min-width: 700px) {
   #hero { padding-block-end: clamp(4.5rem, 7vw, 5.5rem); }
+}
+
+/* Trace the actual button edge with an SVG stroke, including in mobile WebViews. */
+#hero .contact-cta-neon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+}
+#hero .contact-cta-neon rect {
+  stroke-linecap: round;
+  animation: contact-cta-neon-track 4.2s linear infinite;
+}
+#hero .contact-cta-trail {
+  stroke: #1e90ff;
+  stroke-width: 3.5;
+  stroke-dasharray: 22 78;
+  opacity: .76;
+}
+#hero .contact-cta-light {
+  stroke: #a2e5ff;
+  stroke-width: 2.6;
+  stroke-dasharray: 8 92;
+  animation-delay: -.59s;
+}
+@keyframes contact-cta-neon-track {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -100; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  #hero .contact-cta-neon { display: none; }
+  #hero .contact-cta-neon rect { animation: none; }
 }
