@@ -530,11 +530,16 @@ document.addEventListener("DOMContentLoaded", () => {
     uniform float angle;
     varying vec2 xy;
     void main() {
-      vec2 p = xy / 0.967;
+      vec2 p = xy / 0.955;
       float r = length(p);
-      vec3 halo = vec3(0.03, 0.39, 1.0);
+      float side = dot(p / max(r, 0.001), normalize(vec2(-0.64, 0.50)));
+      float lightArc = 0.24 + 0.76 * smoothstep(-0.46, 0.98, side);
+      vec3 halo = mix(vec3(0.04, 0.24, 0.93), vec3(0.07, 0.59, 1.0), lightArc);
       if (r > 1.005) {
-        gl_FragColor = vec4(halo, 0.28 * (1.0 - smoothstep(1.005, 1.034, r)));
+        float distanceFromEdge = r - 1.005;
+        float spill = (0.10 * exp(-36.0 * distanceFromEdge) +
+                       0.22 * exp(-125.0 * distanceFromEdge)) * lightArc;
+        gl_FragColor = vec4(halo, spill * (1.0 - smoothstep(1.027, 1.046, r)));
         return;
       }
       vec3 normal = vec3(p, sqrt(max(0.0, 1.0 - dot(p,p))));
@@ -547,9 +552,12 @@ document.addEventListener("DOMContentLoaded", () => {
       vec3 light = normalize(vec3(-0.64, 0.50, 0.90));
       float diffuse = max(0.0, dot(normal, light));
       float specular = pow(max(0.0, dot(normal, normalize(light + vec3(0.0,0.0,1.0)))), 26.0);
-      float rim = pow(1.0 - normal.z, 4.0);
-      vec3 color = ink * (0.32 + 0.88 * diffuse) + halo * (0.17 * specular + 0.56 * rim);
-      gl_FragColor = vec4(color, 1.0 - smoothstep(0.997, 1.005, r) * 0.72);
+      float fresnel = pow(1.0 - normal.z, 2.8);
+      float rim = fresnel * (0.16 + 0.65 * lightArc);
+      float reflection = pow(max(0.0, dot(normal, light)), 4.0) * 0.12;
+      vec3 color = ink * (0.30 + 0.80 * diffuse) + halo * (0.20 * specular + reflection + rim);
+      float edgeAlpha = mix(1.0, 0.32 * lightArc, smoothstep(0.994, 1.005, r));
+      gl_FragColor = vec4(color, edgeAlpha);
     }
   `;
   function compile(type, source) {
