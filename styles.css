@@ -1990,17 +1990,15 @@ i.text-primary, .badge-primary > i {
   }
 }
 
-/* Keep the main portrait centered, with a preview of each neighboring photo. */
+/* Show one square portrait, with chevrons inside its frame. */
 #hero .hero-gallery {
   position: relative;
-  width: min(100%, 29rem);
+  width: min(100%, 26rem);
   min-width: 0;
+  padding: 0;
 }
 #hero .hero-gallery-viewport {
-  --hero-photo-size: min(calc(100% - 2.5rem), 26rem);
-  --hero-photo-gap: .45rem;
   display: flex;
-  gap: var(--hero-photo-gap);
   width: 100%;
   padding-block: 3px;
   overflow-x: auto;
@@ -2012,16 +2010,12 @@ i.text-primary, .badge-primary > i {
   touch-action: pan-x pan-y pinch-zoom;
 }
 #hero .hero-gallery-viewport::-webkit-scrollbar { display: none; }
-#hero .hero-gallery-viewport::before,
-#hero .hero-gallery-viewport::after {
-  content: "";
-  flex: 0 0 max(0px, calc((100% - var(--hero-photo-size)) / 2 - var(--hero-photo-gap)));
-}
 #hero .hero-gallery-viewport.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 #hero .hero-gallery-slide {
-  flex: 0 0 var(--hero-photo-size);
-  width: var(--hero-photo-size);
+  flex: 0 0 100%;
+  width: 100%;
   min-width: 0;
+  aspect-ratio: 1 / 1;
   scroll-snap-align: center;
   scroll-snap-stop: always;
   background: var(--bg-950);
@@ -2030,32 +2024,50 @@ i.text-primary, .badge-primary > i {
 #hero .hero-gallery-original { scroll-initial-target: nearest; }
 #hero .hero-gallery-side > img { object-fit: contain; object-position: center; }
 #hero .hero-gallery-controls {
+  position: absolute;
+  inset: 72% .75rem auto;
+  z-index: 3;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: .6rem;
-  margin-top: .55rem;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  pointer-events: none;
 }
 #hero .hero-gallery-controls[hidden] { display: none; }
 #hero .hero-gallery-controls button {
   display: grid;
   place-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  border: 1px solid var(--bg-600);
-  border-radius: .7rem;
-  background: transparent;
-  color: var(--fg-100);
-  font-size: 1.55rem;
-  line-height: 1;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(3, 9, 18, .58);
+  color: #fff;
+  pointer-events: auto;
 }
-#hero .hero-gallery-controls button:disabled { opacity: .4; cursor: default; }
-#hero .hero-gallery-controls button:not(:disabled):hover { border-color: var(--sonic-bright); }
-#hero .hero-gallery-status { color: var(--fg-300); font-size: .875rem; font-variant-numeric: tabular-nums; }
+#hero .hero-gallery-controls svg {
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#hero .hero-gallery-controls button:disabled { opacity: .42; cursor: default; }
+#hero .hero-gallery-controls button:not(:disabled):hover { background: rgba(3, 9, 18, .8); }
+#hero .hero-gallery-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 #hero .hero-gallery-viewport:focus-visible,
 #hero .hero-gallery-controls button:focus-visible { outline: 2px solid #9be1ff; outline-offset: 2px; }
-@media (max-width: 699px) {
-  #hero .hero-gallery { width: min(100%, 23.5rem); }
-  #hero .hero-gallery-viewport { --hero-photo-size: min(calc(100% - 2.5rem), 21rem); }
-}
+@media (max-width: 699px) { #hero .hero-gallery { width: min(100%, 21rem); } }
 @media (pointer: fine) { #hero .hero-gallery-viewport { cursor: grab; } }
+@media (forced-colors: active) {
+  #hero .hero-gallery-controls button { border: 1px solid ButtonText; color: ButtonText; background: ButtonFace; }
+}
