@@ -1861,3 +1861,8 @@ i.text-primary, .badge-primary > i {
     flex: none;
   }
 }
+
+/* Two-column Hero still needs room for the absolute Scroll indicator. */
+@media (min-width: 700px) {
+  #hero { padding-block-end: clamp(4.5rem, 7vw, 5.5rem); }
+}
