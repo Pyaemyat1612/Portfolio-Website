@@ -1777,7 +1777,8 @@ body::before {
 @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
   :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
-  #contact .contact-portrait::after {
+  #contact .contact-portrait::after,
+  #hero .hero-cta-group a.btn[href="#contact"]::after {
     content: "";
     position: absolute;
     z-index: 2;
@@ -1803,7 +1804,8 @@ body::before {
   @media (prefers-reduced-motion: reduce) {
     :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
-  #contact .contact-portrait::after {
+  #contact .contact-portrait::after,
+  #hero .hero-cta-group a.btn[href="#contact"]::after {
       animation: none;
       background: rgba(30,144,255,.46);
     }
@@ -1811,7 +1813,8 @@ body::before {
   @media (forced-colors: active) {
     :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after,
   #hero .portrait-frame::after,
-  #contact .contact-portrait::after { display: none; }
+  #contact .contact-portrait::after,
+  #hero .hero-cta-group a.btn[href="#contact"]::after { display: none; }
   }
 }
 
@@ -1830,4 +1833,16 @@ body::before {
     .cv-icon, .contact-icon, .social-link:hover),
 i.text-primary, .badge-primary > i {
   color: var(--icon-sonic-muted);
+}
+
+/* Keep the primary contact action clear without changing its size or destination. */
+#hero .hero-cta-group a.btn[href="#contact"] {
+  position: relative;
+  background: transparent;
+  border-color: rgba(30,144,255,.48);
+}
+#hero .hero-cta-group a.btn[href="#contact"]:hover { border-color: #1e90ff; }
+#hero .hero-cta-group a.btn[href="#contact"]:focus-visible {
+  outline: 2px solid #9be1ff;
+  outline-offset: 3px;
 }
