@@ -1645,11 +1645,19 @@ main > section.bg-alt:not(#hero) { background: rgba(0,0,0,.68); }
   padding: 0;
   border: 1px solid var(--bg-700);
   border-radius: 1rem;
-  background: var(--bg-900);
+  background: transparent;
   color: var(--fg-300);
   box-shadow: 0 1rem 4rem rgba(0, 0, 0, .5);
 }
-.workflow-dialog::backdrop { background: rgba(3, 8, 20, .78); }
+.workflow-dialog::backdrop {
+  background: rgba(3, 8, 20, .68);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+@media (forced-colors: active) {
+  .workflow-dialog { background: Canvas; }
+  .workflow-dialog::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 .workflow-dialog[open] { animation: workflow-dialog-in 190ms ease-out both; }
 .workflow-dialog[open].is-closing { animation: workflow-dialog-out 160ms ease-in both; }
 .workflow-dialog-content { position: relative; padding: 1.4rem; }
@@ -1766,7 +1774,7 @@ body::before {
   to { --portfolio-card-neon-angle: 360deg; }
 }
 @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
-  :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item)::after {
+  :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after {
     content: "";
     position: absolute;
     z-index: 2;
@@ -1790,12 +1798,12 @@ body::before {
   :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item):nth-child(even)::after { animation-delay: -2.8s; }
   :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item):nth-child(3n)::after { animation-delay: -5.6s; }
   @media (prefers-reduced-motion: reduce) {
-    :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item)::after {
+    :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after {
       animation: none;
       background: rgba(30,144,255,.46);
     }
   }
   @media (forced-colors: active) {
-    :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item)::after { display: none; }
+    :is(.stats-grid, .workflow-panel, .skills-card, .project-card, .timeline-card, .edu-card, .cv-card, .cert-card, .contact-item, .workflow-dialog[open])::after { display: none; }
   }
 }
