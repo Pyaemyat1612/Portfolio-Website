@@ -1813,3 +1813,17 @@ body::before {
 
 /* The portrait keeps its existing crop and dimensions; light stays on its frame. */
 #hero .portrait-frame { outline-color: rgba(30,144,255,.48); }
+
+/* Let the card or page show through icon backplates; keep glyphs legible. */
+:root { --icon-sonic-muted: #4385c4; }
+:is(.portrait-badge-icon.primary, .portrait-badge-icon.accent, .stat-icon,
+    .about-badge-icon, .soft-skill-icon, .cert-icon, .edu-icon, .cv-icon, .contact-icon,
+    .soft-skill-item:hover .soft-skill-icon, .edu-card:hover .edu-icon,
+    .contact-item:hover .contact-icon, .social-link:hover) {
+  background: transparent;
+}
+:is(.portrait-badge-icon.primary, .stat-icon, .soft-skill-icon, .cert-icon,
+    .cv-icon, .contact-icon, .social-link:hover),
+i.text-primary, .badge-primary > i {
+  color: var(--icon-sonic-muted);
+}
