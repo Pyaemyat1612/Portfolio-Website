@@ -1783,3 +1783,9 @@ body.orb-3d-ready::after { display: none; }
 @media (forced-colors: active) {
   .portfolio-orb-3d { display: none; }
 }
+
+/* Keep the original artwork completely still when reduced motion is requested. */
+@media (prefers-reduced-motion: reduce) and (forced-colors: none) {
+  body.orb-3d-ready::after { display: block; }
+  .portfolio-orb-3d { display: none; }
+}
