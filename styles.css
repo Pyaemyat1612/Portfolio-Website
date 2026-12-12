@@ -1957,8 +1957,7 @@ i.text-primary, .badge-primary > i {
 }
 #hero .brand-quote-copy {
   flex: none;
-  min-width: 36rem;
-  padding-inline: 1.3rem;
+  padding-inline: .3rem;
   text-align: center;
   white-space: nowrap;
 }
@@ -1966,7 +1965,7 @@ i.text-primary, .badge-primary > i {
   #hero .brand-quote-card:hover .brand-quote-track { animation-play-state: paused; }
 }
 @keyframes hero-brand-quote-slide {
-  to { transform: translateX(-50%); }
+  to { transform: translateX(-33.333333%); }
 }
 #hero .hero-about-link {
   display: grid;
