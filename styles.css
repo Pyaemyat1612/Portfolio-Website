@@ -1836,9 +1836,8 @@ i.text-primary, .badge-primary > i {
 #hero .hero-cta-group a.btn[href="#contact"] {
   position: relative;
   background: transparent;
-  border-color: rgba(30,144,255,.48);
+  border-color: transparent;
 }
-#hero .hero-cta-group a.btn[href="#contact"]:hover { border-color: #1e90ff; }
 #hero .hero-cta-group a.btn[href="#contact"]:focus-visible {
   outline: 2px solid #9be1ff;
   outline-offset: 3px;
@@ -1874,27 +1873,26 @@ i.text-primary, .badge-primary > i {
   pointer-events: none;
   fill: none;
 }
-#hero .contact-cta-neon rect {
-  stroke-linecap: round;
-  animation: contact-cta-neon-track 4.2s linear infinite;
-}
-#hero .contact-cta-trail {
-  stroke: #1e90ff;
-  stroke-width: 3.5;
-  stroke-dasharray: 22 78;
-  opacity: .76;
+/* Both strokes share the exact same track and thickness. */
+#hero .contact-cta-track {
+  stroke: rgba(30,144,255,.42);
+  stroke-width: 2;
 }
 #hero .contact-cta-light {
-  stroke: #a2e5ff;
-  stroke-width: 2.6;
-  stroke-dasharray: 8 92;
-  animation-delay: -.59s;
+  stroke: #85d7ff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 11 89;
+  animation: contact-cta-neon-track 5.2s linear infinite;
 }
 @keyframes contact-cta-neon-track {
   from { stroke-dashoffset: 0; }
   to { stroke-dashoffset: -100; }
 }
-@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+@media (prefers-reduced-motion: reduce) {
+  #hero .contact-cta-light { display: none; animation: none; }
+}
+@media (forced-colors: active) {
   #hero .contact-cta-neon { display: none; }
-  #hero .contact-cta-neon rect { animation: none; }
+  #hero .hero-cta-group a.btn[href="#contact"] { border-color: ButtonText; }
 }
