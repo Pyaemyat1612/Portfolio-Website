@@ -1749,8 +1749,8 @@ body::after {
   aspect-ratio: 1;
   pointer-events: none;
   background: radial-gradient(circle closest-side at center,
-    #080808 0%, #000 91.9%, rgba(30,144,255,.78) 92.2%,
-    rgba(30,144,255,.28) 94%, rgba(30,144,255,.10) 97%, transparent 100%);
+    #080808 0%, #000 91.9%, rgba(30,144,255,.98) 92.2%,
+    rgba(30,144,255,.45) 94%, rgba(30,144,255,.18) 97%, transparent 100%);
   opacity: .72;
   animation: portfolio-orb-spin 24s linear infinite;
 }

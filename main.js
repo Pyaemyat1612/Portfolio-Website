@@ -534,10 +534,10 @@ document.addEventListener("DOMContentLoaded", () => {
       float r = length(p);
       const vec3 blue = vec3(0.118, 0.565, 1.0);
       float side = dot(p / max(r, 0.001), normalize(vec2(-0.52, 0.85)));
-      float lightArc = 0.40 + 0.60 * smoothstep(-0.90, 0.98, side);
+      float lightArc = 0.57 + 0.43 * smoothstep(-0.90, 0.98, side);
       float d = max(0.0, r - 1.0);
       // Blue emission sits behind the opaque black silhouette, not on its surface.
-      float bloom = (0.27 * exp(-d * 27.0) + 0.63 * exp(-d * 105.0)) * lightArc;
+      float bloom = min(1.0, (0.46 * exp(-d * 19.0) + 0.70 * exp(-d * 78.0)) * lightArc);
       bloom *= 1.0 - smoothstep(1.05, 1.086, r);
       if (r > 1.003) {
         gl_FragColor = vec4(blue, bloom);
