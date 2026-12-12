@@ -2245,3 +2245,10 @@ i.text-primary, .badge-primary > i {
   outline-offset: -2px;
   border-radius: .75rem;
 }
+
+/* Hide only the skills popup scrollbar, keeping touch and keyboard scrolling. */
+#skills .hard-overview-dialog-list {
+  scrollbar-width: none;
+  scrollbar-color: transparent transparent;
+}
+#skills .hard-overview-dialog-list::-webkit-scrollbar { display: none; }
